@@ -122,6 +122,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 .knopf .kurz{display:none}
 .hero-bild{position:absolute;inset:0;z-index:1;overflow:hidden}
 .hero-bild img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%}
+.mb{display:none}
 .hero-bild::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.72) 0%,rgba(0,0,0,.3) 42%,rgba(0,0,0,0) 68%);opacity:var(--abd,0)}
 /* Vorhang: dunkle Flächen schieben sich vom festen Foto weg (nur Verschieben, kein Skalieren) */
 .vorhang{position:absolute;inset:0;z-index:2;pointer-events:none;--top:60vh;--seite:24px;--e:0}
@@ -388,10 +389,20 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
   .hero-buehne{position:relative;height:auto;overflow:visible;padding-bottom:0;background:radial-gradient(ellipse 90% 45% at 50% -4%,rgba(255,221,160,.22),rgba(255,196,96,.06) 50%,rgba(0,0,0,0) 75%),#0c0c0d}
   .hero-kopf{position:relative;top:auto;padding-top:calc(52px + clamp(24px,5vh,48px))}
   .vorhang{display:none}
-  .hero-bild{position:relative;inset:auto;margin:30px var(--rand-r) 0 var(--rand);height:min(74svh,620px);border-radius:16px 16px 0 0;overflow:hidden}
+  .hero-bild{position:relative;inset:auto;margin:30px 0 0;height:min(82svh,700px);overflow:hidden}
+  .hero-bild img{transform:scale(1.1);transition:transform 1.9s cubic-bezier(.2,.7,.2,1)}
+  .hero-bild.offen img{transform:none}
+  .mb{display:block;position:absolute;top:0;bottom:0;z-index:3;width:calc(var(--rand) + 1px);background:#0c0c0d;transition:transform 1.15s cubic-bezier(.7,0,.2,1)}
+  .mb.l{left:0}.mb.r{right:0;width:calc(var(--rand-r) + 1px)}
+  .mb::after{content:"";position:absolute;top:0;width:16px;height:16px}
+  .mb.l::after{right:-16px;background:radial-gradient(circle at 100% 100%,rgba(12,12,13,0) 15.5px,#0c0c0d 16px)}
+  .mb.r::after{left:-16px;background:radial-gradient(circle at 0 100%,rgba(12,12,13,0) 15.5px,#0c0c0d 16px)}
+  .hero-bild.offen .mb.l{transform:translate3d(calc(-100% - 17px),0,0)}
+  .hero-bild.offen .mb.r{transform:translate3d(calc(100% + 17px),0,0)}
   .hero-bild::before{content:"";position:absolute;left:0;right:0;top:0;height:7px;z-index:2;background:repeating-linear-gradient(-45deg,#ffc20e 0 11px,#151515 11px 22px)}
   .hero-bild::after{opacity:1}
-  .hero-zeile{opacity:1;bottom:30px}
+  .hero-zeile{bottom:36px;opacity:0;transform:translate3d(0,22px,0);transition:opacity .9s ease .6s,transform 1.1s cubic-bezier(.2,.8,.2,1) .6s}
+  .hero-bild.offen ~ .hero-zeile{opacity:1;transform:none}
   .hero-zeile h2{font-size:clamp(32px,9vw,48px)}
   .ablauf{height:auto;padding:clamp(80px,12vh,120px) 0 clamp(40px,7vh,80px)}
   .ablauf-buehne{position:relative;height:auto;overflow:visible;display:grid;grid-template-columns:minmax(0,1fr);row-gap:16px;padding:0 var(--rand-r) 0 var(--rand)}
@@ -411,12 +422,17 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
   .aussage{margin-top:0;padding-top:clamp(90px,14vh,140px);background:#000}
   .hero-bild::after{background:linear-gradient(0deg,#000 0%,rgba(0,0,0,.55) 30%,rgba(0,0,0,.15) 55%,rgba(0,0,0,0) 72%)}
   /* sanftes, einmaliges Einblenden */
-  .einfach .ablauf-bild,.einfach .schritt{opacity:0;transform:translate3d(0,26px,0);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.8,.2,1)}
-  .einfach .schritt{transition-delay:.15s}
-  .einfach .ablauf-bild.da,.einfach .schritt.da{opacity:1;transform:none}
+  .einfach .ablauf-bild::before{content:"";position:absolute;inset:0;z-index:1;background:#0c0c0d;transform-origin:50% 0;transition:transform 1.05s cubic-bezier(.7,0,.2,1)}
+  .einfach .ablauf-bild.da::before{transform:scaleY(0)}
+  .einfach .ablauf-bild img{transform:scale(1.15);transition:transform 1.7s cubic-bezier(.2,.7,.2,1),opacity .7s ease}
+  .einfach .ablauf-bild.da img{transform:none}
+  .einfach .schritt{opacity:0;transform:translate3d(0,26px,0);transition:opacity .8s ease .5s,transform 1s cubic-bezier(.2,.8,.2,1) .5s}
+  .einfach .schritt.da{opacity:1;transform:none}
+  .einfach .region-bild img{transform:scale(1.14);transition:transform 2.2s cubic-bezier(.2,.7,.2,1),opacity .7s ease}
+  .einfach .region.da .region-bild img{transform:none}
   .einfach .aussage .w{transition:color .45s ease}
 }
-@media (prefers-reduced-motion:reduce){.einfach .ablauf-bild,.einfach .schritt{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.einfach .ablauf-bild::before,.mb{display:none}.einfach .schritt,.hero-zeile{opacity:1;transform:none}.einfach .ablauf-bild img,.einfach .region-bild img,.hero-bild img{transform:none}}
 </style>
 </head>
 <body>
@@ -464,7 +480,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
         </div>
         <ul class="hero-fakten"><li><b>15+</b> Jahre auf dem Bau</li><li><b>DEKRA</b>-zertifiziert</li><li><b>Bremerhaven</b>, Cuxhaven, Bremen &amp; Umgebung</li></ul>
       </div>
-      <div class="hero-bild" id="hero-bild"><img src="img/baustelle-abend-800.webp" srcset="img/baustelle-abend-480.webp 480w, img/baustelle-abend-800.webp 800w, img/baustelle-abend-1200.webp 1200w, img/baustelle-abend-1800.webp 1800w" sizes="100vw" alt="Baustelle mit Kränen in der Abenddämmerung" width="2400" height="1350" fetchpriority="high" id="hero-img"></div>
+      <div class="hero-bild" id="hero-bild"><i class="mb l" aria-hidden="true"></i><i class="mb r" aria-hidden="true"></i><img src="img/baustelle-abend-800.webp" srcset="img/baustelle-abend-480.webp 480w, img/baustelle-abend-800.webp 800w, img/baustelle-abend-1200.webp 1200w, img/baustelle-abend-1800.webp 1800w" sizes="100vw" alt="Baustelle mit Kränen in der Abenddämmerung" width="2400" height="1350" fetchpriority="high" id="hero-img"></div>
       <div class="vorhang" id="vorhang" aria-hidden="true"><i class="v-streifen"></i><i class="v-links"></i><i class="v-rechts"></i><i class="v-ecke l"></i><i class="v-ecke r"></i><i class="v-oben"></i></div>
       <div class="hero-zeile" id="hero-zeile">
         <h2>Über 15 Jahre auf dem Bau.</h2>
@@ -727,6 +743,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
   };
   const heroVars = () => { heroMessen(); vorhang.style.setProperty('--top', startOben.toFixed(1) + 'px'); vorhang.style.setProperty('--seite', seite.toFixed(1) + 'px'); };
   heroVars();
+  if (einfach) beimErscheinen([heroBild], b => b.classList.add('offen'), .3);
   if (!sda && !einfach) {
     heroSetzen(0);
     if (anim) ST.create({trigger: hero, start: 'top top', end: 'bottom bottom', onUpdate: s => heroSetzen(s.progress), onRefresh: s => { heroVars(); heroSetzen(s.progress); }});
@@ -823,6 +840,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 
 
   /* Region: leichte Parallaxe */
+  if (einfach) beimErscheinen([$('region')], r => r.classList.add('da'), .3);
   if (anim && !sda && !einfach) G.fromTo('#region-bild', {yPercent: -6}, {yPercent: 6, ease: 'none', scrollTrigger: {trigger: '#region', start: 'top bottom', end: 'bottom top', scrub: true}});
 
   /* Einblendungen */
