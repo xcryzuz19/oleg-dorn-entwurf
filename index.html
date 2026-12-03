@@ -170,9 +170,6 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 
 /* Ablauf */
 .ablauf{position:relative;height:600vh;background:var(--schwarz)}
-.rast{position:absolute;left:0;width:1px;height:1px;pointer-events:none;top:calc(var(--p) * (100% - 100vh));top:calc(var(--p) * (100% - 100lvh))}
-html.einrasten{scroll-snap-type:y proximity}
-html.einrasten .rast{scroll-snap-align:start}
 .ablauf-buehne{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden}
 .ablauf-bild{position:absolute;inset:0;overflow:hidden;backface-visibility:hidden}
 .ablauf-bild img{width:100%;height:100%;object-fit:cover;backface-visibility:hidden}
@@ -339,6 +336,7 @@ html.einrasten .rast{scroll-snap-align:start}
 .sda .region-bild{animation:schweben linear both;animation-timeline:view();animation-range:cover 0% cover 100%}
 @keyframes schweben{from{transform:translate3d(0,-6%,0)}to{transform:translate3d(0,6%,0)}}
 
+
 @media (max-width:1000px){
   .nav-links,.nav>.knopf{display:none}
   .nav-pfeil{display:inline-flex}
@@ -383,6 +381,42 @@ html.einrasten .rast{scroll-snap-align:start}
   .sda .leiste::after{height:calc(100% - 26px)}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+
+/* Handy, Tablet, schmale Fenster: normaler Seitenfluss, nichts bleibt beim Scrollen stehen */
+@media (hover:none),(pointer:coarse),(max-width:759px){
+  .hero{height:auto}
+  .hero-buehne{position:relative;height:auto;overflow:visible;padding-bottom:0;background:radial-gradient(ellipse 90% 45% at 50% -4%,rgba(255,221,160,.22),rgba(255,196,96,.06) 50%,rgba(0,0,0,0) 75%),#0c0c0d}
+  .hero-kopf{position:relative;top:auto;padding-top:calc(52px + clamp(24px,5vh,48px))}
+  .vorhang{display:none}
+  .hero-bild{position:relative;inset:auto;margin:30px var(--rand-r) 0 var(--rand);height:min(74svh,620px);border-radius:16px 16px 0 0;overflow:hidden}
+  .hero-bild::before{content:"";position:absolute;left:0;right:0;top:0;height:7px;z-index:2;background:repeating-linear-gradient(-45deg,#ffc20e 0 11px,#151515 11px 22px)}
+  .hero-bild::after{opacity:1}
+  .hero-zeile{opacity:1;bottom:30px}
+  .hero-zeile h2{font-size:clamp(32px,9vw,48px)}
+  .ablauf{height:auto;padding:clamp(80px,12vh,120px) 0 clamp(40px,7vh,80px)}
+  .ablauf-buehne{position:relative;height:auto;overflow:visible;display:grid;grid-template-columns:minmax(0,1fr);row-gap:16px;padding:0 var(--rand-r) 0 var(--rand)}
+  .ablauf-buehne::after{display:none}
+  .ablauf-oben{position:static;grid-row:1;padding:0 0 14px}
+  .ablauf-text{display:contents}
+  .ablauf-bild{position:relative;inset:auto;grid-column:1;aspect-ratio:4/5;max-height:640px;width:100%;border-radius:20px;overflow:hidden;visibility:visible}
+  .ablauf-bild::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.86) 0%,rgba(0,0,0,.4) 42%,rgba(0,0,0,0) 68%)}
+  .ablauf-bild:nth-child(1),.schritt:nth-child(1){grid-row:2}
+  .ablauf-bild:nth-child(2),.schritt:nth-child(2){grid-row:3}
+  .ablauf-bild:nth-child(3),.schritt:nth-child(3){grid-row:4}
+  .ablauf-bild:nth-child(4),.schritt:nth-child(4){grid-row:5}
+  .schritt{position:relative;z-index:1;grid-column:1;align-self:end;opacity:1;visibility:visible;padding:0 20px 26px;max-width:none}
+  .schritt h3{font-size:clamp(38px,11vw,56px)}
+  .leiste,.scroll-hinweis{display:none}
+  .region-bild{inset:0}
+  .aussage{margin-top:0;padding-top:clamp(90px,14vh,140px);background:#000}
+  .hero-bild::after{background:linear-gradient(0deg,#000 0%,rgba(0,0,0,.55) 30%,rgba(0,0,0,.15) 55%,rgba(0,0,0,0) 72%)}
+  /* sanftes, einmaliges Einblenden */
+  .einfach .ablauf-bild,.einfach .schritt{opacity:0;transform:translate3d(0,26px,0);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.8,.2,1)}
+  .einfach .schritt{transition-delay:.15s}
+  .einfach .ablauf-bild.da,.einfach .schritt.da{opacity:1;transform:none}
+  .einfach .aussage .w{transition:color .45s ease}
+}
+@media (prefers-reduced-motion:reduce){.einfach .ablauf-bild,.einfach .schritt{opacity:1;transform:none}}
 </style>
 </head>
 <body>
@@ -462,7 +496,6 @@ html.einrasten .rast{scroll-snap-align:start}
   </section>
 
   <section class="ablauf" id="ablauf" aria-labelledby="a-titel">
-    <i class="rast" style="--p:0"></i><i class="rast" style="--p:.36"></i><i class="rast" style="--p:.61"></i><i class="rast" style="--p:.885"></i>
     <div class="ablauf-buehne" id="ablauf-buehne">
       <div class="ablauf-bild"><img decoding="async" class="lz" src="img/phase-vorbereitung-800.webp" srcset="img/phase-vorbereitung-480.webp 480w, img/phase-vorbereitung-800.webp 800w, img/phase-vorbereitung-1200.webp 1200w, img/phase-vorbereitung-1800.webp 1800w" sizes="100vw" alt="Große Baustelle von oben" width="1600" height="900" loading="lazy"></div>
       <div class="ablauf-bild"><img decoding="async" class="lz" src="img/phase-rohbau-800.webp" srcset="img/phase-rohbau-480.webp 480w, img/phase-rohbau-800.webp 800w, img/phase-rohbau-1200.webp 1200w, img/phase-rohbau-1800.webp 1800w" sizes="100vw" alt="Rohbau aus Mauerwerk mit Gerüst" width="1600" height="1068" loading="lazy"></div>
@@ -620,8 +653,19 @@ html.einrasten .rast{scroll-snap-align:start}
 
   /* Weiches Scrollen */
   let lenis = null;
-  const sda = !ruhig && window.CSS && CSS.supports('animation-timeline: view()') && CSS.supports('view-timeline-name: --a');
+  /* Handy, Tablet und schmale Fenster: keine an das Scrollen gekoppelten Effekte, die Seite scrollt ganz normal */
+  const einfachMQ = matchMedia('(hover: none), (pointer: coarse), (max-width: 759px)');
+  const einfach = einfachMQ.matches;
+  if (einfach) document.documentElement.classList.add('einfach');
+  einfachMQ.addEventListener && einfachMQ.addEventListener('change', () => location.reload());
+  const sda = !einfach && !ruhig && window.CSS && CSS.supports('animation-timeline: view()') && CSS.supports('view-timeline-name: --a');
   if (sda) document.documentElement.classList.add('sda');
+  /* Einblenden beim Erscheinen: einmalig und zeitbasiert, unabhängig von der Scrollgeschwindigkeit */
+  const beimErscheinen = (els, fn, schwelle = .2) => {
+    if (!('IntersectionObserver' in window)) { els.forEach(fn); return; }
+    const io = new IntersectionObserver(eintraege => eintraege.forEach(e => { if (e.isIntersecting) { fn(e.target); io.unobserve(e.target); } }), {threshold: schwelle, rootMargin: '0px 0px -8% 0px'});
+    els.forEach(el => io.observe(el));
+  };
   /* Mit Maus oder Trackpad: weiches Scrollen. Auf Handy und Tablet: das native Scrollen des Geräts, das ist dort am flüssigsten. */
   const maus = matchMedia('(hover: hover) and (pointer: fine)').matches;
   if (window.Lenis && !ruhig && maus) {
@@ -683,7 +727,7 @@ html.einrasten .rast{scroll-snap-align:start}
   };
   const heroVars = () => { heroMessen(); vorhang.style.setProperty('--top', startOben.toFixed(1) + 'px'); vorhang.style.setProperty('--seite', seite.toFixed(1) + 'px'); };
   heroVars();
-  if (!sda) {
+  if (!sda && !einfach) {
     heroSetzen(0);
     if (anim) ST.create({trigger: hero, start: 'top top', end: 'bottom bottom', onUpdate: s => heroSetzen(s.progress), onRefresh: s => { heroVars(); heroSetzen(s.progress); }});
     else heroSetzen(.6);
@@ -707,6 +751,7 @@ html.einrasten .rast{scroll-snap-align:start}
   };
   teile(aussage);
   if (sda) {}
+  else if (einfach) beimErscheinen([aussage], () => woerter.forEach((w, i) => setTimeout(() => w.classList.add('an'), ruhig ? 0 : 120 + i * 45)), .35);
   else if (anim) ST.create({trigger: aussage, start: 'top 82%', end: 'bottom 48%', scrub: true, onUpdate: s => { const n = Math.round(s.progress * woerter.length); woerter.forEach((w, i) => w.classList.toggle('an', i < n)); }});
   else woerter.forEach(w => w.classList.add('an'));
 
@@ -767,16 +812,18 @@ html.einrasten .rast{scroll-snap-align:start}
     punkteL.forEach((d, i) => d.classList.toggle('an', i <= akt));
   };
   if (sda) { addEventListener('scroll', punkteSetzen, {passive: true}); punkteSetzen(); }
+  else if (einfach) {
+    const schritteListe = [...document.querySelectorAll('.schritt')];
+    beimErscheinen(bilder, b => { const i = bilder.indexOf(b); b.classList.add('da'); if (schritteListe[i]) schritteListe[i].classList.add('da'); }, .25);
+  }
   else {
     ablaufSetzen(0);
     if (anim) ST.create({trigger: ablauf, start: 'top top', end: 'bottom bottom', onUpdate: s => ablaufSetzen(s.progress)});
   }
 
-  /* Auf Handy und Tablet rastet der Ablauf nativ bei jedem Schritt ein (CSS-Scroll-Snap, vom Gerät selbst gerechnet) */
-  if (!lenis && !ruhig) document.documentElement.classList.add('einrasten');
 
   /* Region: leichte Parallaxe */
-  if (anim && !sda) G.fromTo('#region-bild', {yPercent: -6}, {yPercent: 6, ease: 'none', scrollTrigger: {trigger: '#region', start: 'top bottom', end: 'bottom top', scrub: true}});
+  if (anim && !sda && !einfach) G.fromTo('#region-bild', {yPercent: -6}, {yPercent: 6, ease: 'none', scrollTrigger: {trigger: '#region', start: 'top bottom', end: 'bottom top', scrub: true}});
 
   /* Einblendungen */
   if (anim) {
