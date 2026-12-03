@@ -453,11 +453,33 @@ html.blaettern .ablauf .leiste::after{height:calc(100% - 30px);transform-origin:
 html.blaettern .ablauf .scroll-hinweis{animation:none!important;opacity:1}
 @media (max-width:1000px){html.blaettern .ablauf .schritt h3{font-size:clamp(42px,12vw,60px)}}
 @media (max-width:640px){html.blaettern .ablauf .leiste::after{height:calc(100% - 26px)}}
-/* Handy und Tablet: kurzer Startbereich. Ein Wischer öffnet das Bild, der nächste geht weiter. */
-@media (hover:none),(pointer:coarse){
-  .hero{height:180vh}
-  .aussage{margin-top:-19vh;padding-top:calc(19vh + clamp(40px,8vh,110px));background:linear-gradient(180deg,rgba(0,0,0,0) 0,rgba(0,0,0,.75) 10vh,#000 19vh)}
-}
+/* Handy und Tablet: Der erste Wischer öffnet den Startbereich. Die Animation läuft in ihrem eigenen Tempo, danach scrollt die Seite normal weiter. */
+html.blaettern .hero{height:100vh;height:100lvh}
+html.blaettern .hero .hero-buehne{position:relative;height:100%;overflow:hidden;padding:0;background:#0c0c0d}
+html.blaettern .hero .hero-kopf{position:absolute;top:calc(52px + clamp(26px,6vh,80px));padding-top:0;animation:none!important;transition:opacity .7s ease .35s,transform .9s cubic-bezier(.2,.8,.2,1) .35s,visibility 0s}
+html.blaettern .hero.auf .hero-kopf{opacity:0;transform:translate3d(0,-40px,0);visibility:hidden;pointer-events:none;transition:opacity .55s ease,transform .9s cubic-bezier(.55,0,.3,1),visibility 0s linear .9s}
+html.blaettern .hero .kranlast{transition:transform .9s cubic-bezier(.2,.8,.2,1) .3s}
+html.blaettern .hero.auf .kranlast{transform:translate3d(0,-34vh,0);transition:transform 1s cubic-bezier(.55,0,.3,1)}
+html.blaettern .hero .vorhang{display:block}
+html.blaettern .hero .vorhang i{animation:none!important;transition:transform .95s cubic-bezier(.6,0,.2,1)}
+html.blaettern .hero.auf .vorhang i{transition:transform 1.2s cubic-bezier(.5,0,.15,1)}
+html.blaettern .hero.auf .v-oben{transform:translate3d(0,calc(-100% - 14px),0)}
+html.blaettern .hero.auf .v-links{transform:translate3d(-100%,0,0)}
+html.blaettern .hero.auf .v-rechts{transform:translate3d(100%,0,0)}
+html.blaettern .hero.auf .v-ecke.l{transform:translate3d(calc(-1 * var(--seite) - 1px),calc(-1 * var(--top) - 15px),0)}
+html.blaettern .hero.auf .v-ecke.r{transform:translate3d(calc(var(--seite) + 1px),calc(-1 * var(--top) - 15px),0)}
+html.blaettern .hero.auf .v-streifen{transform:translate3d(0,calc(-1 * var(--top) - 15px),0)}
+html.blaettern .hero .hero-bild{position:absolute;inset:0;margin:0;height:auto}
+html.blaettern .hero .hero-bild::before,html.blaettern .hero .mb{display:none}
+html.blaettern .hero .hero-bild img{transform:scale(1.06);transform-origin:50% 62%;transition:transform 1.1s cubic-bezier(.6,0,.2,1),opacity .7s ease}
+html.blaettern .hero.auf .hero-bild img{transform:none;transition:transform 1.8s cubic-bezier(.2,.7,.2,1),opacity .7s ease}
+html.blaettern .hero .hero-bild::after{background:linear-gradient(0deg,rgba(0,0,0,.72) 0%,rgba(0,0,0,.3) 42%,rgba(0,0,0,0) 68%);opacity:0;animation:none!important;transition:opacity .4s ease}
+html.blaettern .hero.auf .hero-bild::after{opacity:1;transition:opacity 1s ease .4s}
+html.blaettern .hero .hero-zeile{bottom:clamp(90px,26vh,280px);bottom:calc(clamp(90px,26vh,280px) + 100lvh - 100svh);opacity:0;transform:translate3d(0,26px,0);animation:none!important;transition:opacity .3s ease,transform .4s ease}
+html.blaettern .hero.auf .hero-zeile{opacity:1;transform:none;transition:opacity .8s ease .7s,transform 1.1s cubic-bezier(.2,.8,.2,1) .7s}
+html.blaettern .hero.still *,html.blaettern .hero.still *::after{transition:none!important}
+html.blaettern .aussage{margin-top:-19vh;padding-top:calc(19vh + clamp(40px,8vh,110px));background:linear-gradient(180deg,rgba(0,0,0,0) 0,rgba(0,0,0,.75) 10vh,#000 19vh)}
+@media (max-width:640px){html.blaettern .hero .hero-zeile h2{font-size:clamp(38px,10.5vw,56px)}}
 </style>
 </head>
 <body>
@@ -772,7 +794,38 @@ html.blaettern .ablauf .scroll-hinweis{animation:none!important;opacity:1}
   };
   const heroVars = () => { heroMessen(); vorhang.style.setProperty('--top', startOben.toFixed(1) + 'px'); vorhang.style.setProperty('--seite', seite.toFixed(1) + 'px'); };
   heroVars();
-  if (einfach) beimErscheinen([heroBild], b => b.classList.add('offen'), .3);
+  if (einfach && !blaettern) beimErscheinen([heroBild], b => b.classList.add('offen'), .3);
+  if (blaettern) {
+    /* Der erste Wischer öffnet das Bild. Die Animation läuft in ihrem eigenen Tempo, egal wie schnell gewischt wird.
+       Danach ist der Startbereich ein normaler Abschnitt und die Seite scrollt sofort weiter. Ganz oben nach unten wischen schließt es wieder. */
+    let auf = false;
+    const oeffnen = a => { auf = a; hero.classList.toggle('auf', a); };
+    if (scrollY > 8) { hero.classList.add('still'); oeffnen(true); requestAnimationFrame(() => requestAnimationFrame(() => hero.classList.remove('still'))); }
+    let hy = 0, hx = 0, hm = '', hFertig = false;
+    /* Der weiche Übergang des nächsten Abschnitts liegt über dem unteren Bildrand, deshalb hören beide auf den Wischer */
+    [hero, document.querySelector('section.aussage')].forEach(el => {
+    el.addEventListener('touchstart', e => {
+      hFertig = false;
+      hm = e.touches.length === 1 ? '' : 'aus';
+      if (!hm) { hy = e.touches[0].clientY; hx = e.touches[0].clientX; }
+    }, {passive: true});
+    el.addEventListener('touchmove', e => {
+      if (hm === 'aus') return;
+      if (e.touches.length !== 1) { hm = 'aus'; return; }
+      const t = e.touches[0], dy = hy - t.clientY, dx = hx - t.clientX;
+      if (!hm) {
+        if (Math.abs(dy) < 3 && Math.abs(dx) < 3) return;
+        hm = Math.abs(dy) > Math.abs(dx) && scrollY <= 2 && (dy > 0 ? !auf : auf) ? 'an' : 'aus';
+        if (hm === 'aus') return;
+      }
+      if (e.cancelable) e.preventDefault();
+      if (!hFertig && Math.abs(dy) > 20) { hFertig = true; oeffnen(dy > 0); }
+    }, {passive: false});
+    el.addEventListener('touchend', () => { hm = ''; }, {passive: true});
+    el.addEventListener('touchcancel', () => { hm = ''; }, {passive: true});
+    });
+    addEventListener('scroll', () => { if (!auf && scrollY > 8) oeffnen(true); }, {passive: true});
+  }
   if (!sda && !einfach) {
     heroSetzen(0);
     if (anim) ST.create({trigger: hero, start: 'top top', end: 'bottom bottom', onUpdate: s => heroSetzen(s.progress), onRefresh: s => { heroVars(); heroSetzen(s.progress); }});
