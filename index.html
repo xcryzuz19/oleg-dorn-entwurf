@@ -87,10 +87,9 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 
 /* Hero */
 .hero{position:relative;z-index:1;height:310vh;background:var(--schwarz)}
-.hero-buehne{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
-.hero-kopf{position:absolute;z-index:2;left:0;right:0;top:calc(52px + clamp(26px,6vh,80px));display:grid;justify-items:center;text-align:center;padding:0 var(--rand-r) 0 var(--rand)}
+.hero-buehne{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden}
+.hero-kopf{position:absolute;z-index:4;left:0;right:0;top:calc(52px + clamp(26px,6vh,80px));display:grid;justify-items:center;text-align:center;padding:0 var(--rand-r) 0 var(--rand)}
 .hero-buehne{background:#0c0c0d}
-.hero-buehne::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:var(--glow,1);background:radial-gradient(ellipse 62% 58% at 50% -6%,rgba(255,221,160,.24),rgba(255,196,96,.07) 48%,rgba(0,0,0,0) 72%)}
 /* Kranhaken mit Firmenschild */
 .kranlast{--seil:60vh;display:inline-flex;flex-direction:column;align-items:center;margin:calc(-1 * var(--seil)) 0 26px;transform-origin:50% 0;animation:kran-ab 1.8s cubic-bezier(.2,.78,.24,1) .1s both,kran-pendel 3.6s ease-in-out 1.35s both}
 .seil{width:2px;height:var(--seil);background:repeating-linear-gradient(180deg,#77777c 0 3px,#a5a5aa 3px 6px)}
@@ -121,11 +120,21 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 .knopf.hellrand{background:rgba(255,255,255,.06);color:#f5f5f7;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.3)}
 .knopf.hellrand:hover{background:rgba(255,255,255,.12)}
 .knopf .kurz{display:none}
-.hero-bild{position:absolute;left:0;top:0;width:100%;height:100%;z-index:1;overflow:hidden;border-radius:12px 12px 0 0;transform-origin:0 0;backface-visibility:hidden}
-.hero-bild img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%;transform-origin:0 0;backface-visibility:hidden}
-.hero-bild::before{content:"";position:absolute;left:0;right:0;top:0;height:7px;z-index:2;background:repeating-linear-gradient(-45deg,#ffc20e 0 11px,#151515 11px 22px)}
-.hero-bild::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.55),rgba(0,0,0,0) 45%);opacity:var(--abd,0)}
-.hero-zeile{position:absolute;z-index:3;left:0;right:0;bottom:clamp(90px,30vh,320px);text-align:center;padding:0 var(--rand-r) 0 var(--rand);opacity:0}
+.hero-bild{position:absolute;inset:0;z-index:1;overflow:hidden}
+.hero-bild img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%}
+.hero-bild::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.72) 0%,rgba(0,0,0,.3) 42%,rgba(0,0,0,0) 68%);opacity:var(--abd,0)}
+/* Vorhang: dunkle Flächen schieben sich vom festen Foto weg (nur Verschieben, kein Skalieren) */
+.vorhang{position:absolute;inset:0;z-index:2;pointer-events:none;--top:60vh;--seite:24px;--e:0}
+.vorhang i{position:absolute;display:block;backface-visibility:hidden}
+.v-oben{left:0;right:0;top:0;height:calc(var(--top) + 1px);z-index:3;background:radial-gradient(ellipse 70% 85% at 50% -12%,rgba(255,221,160,.24),rgba(255,196,96,.07) 48%,rgba(0,0,0,0) 72%),#0c0c0d;transform:translate3d(0,calc(var(--e) * (-100% - 14px)),0)}
+.v-links,.v-rechts{top:0;bottom:0;width:calc(var(--seite) + 1px);z-index:2;background:#0c0c0d}
+.v-links{left:0;transform:translate3d(calc(var(--e) * -100%),0,0)}
+.v-rechts{right:0;transform:translate3d(calc(var(--e) * 100%),0,0)}
+.v-ecke{top:var(--top);width:13px;height:13px;z-index:2}
+.v-ecke.l{left:var(--seite);background:radial-gradient(circle at 100% 100%,rgba(12,12,13,0) 12px,#0c0c0d 12.6px);transform:translate3d(calc(var(--e) * (-1 * var(--seite) - 1px)),calc(var(--e) * (-1 * var(--top) - 15px)),0)}
+.v-ecke.r{right:var(--seite);background:radial-gradient(circle at 0 100%,rgba(12,12,13,0) 12px,#0c0c0d 12.6px);transform:translate3d(calc(var(--e) * (var(--seite) + 1px)),calc(var(--e) * (-1 * var(--top) - 15px)),0)}
+.v-streifen{left:0;right:0;top:var(--top);height:7px;z-index:1;background:repeating-linear-gradient(-45deg,#ffc20e 0 11px,#151515 11px 22px);transform:translate3d(0,calc(var(--e) * (-1 * var(--top) - 15px)),0)}
+.hero-zeile{position:absolute;z-index:3;left:0;right:0;bottom:clamp(90px,30vh,320px);text-align:center;padding:0 var(--rand-r) 0 var(--rand);opacity:0;text-shadow:0 2px 24px rgba(0,0,0,.45)}
 .hero-zeile h2{font-size:clamp(40px,6.2vw,88px);font-weight:700;letter-spacing:-.04em}
 .hero-zeile p{margin-top:10px;font-size:clamp(17px,1.5vw,21px);color:#d2d2d7;font-weight:500}
 
@@ -161,13 +170,16 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 
 /* Ablauf */
 .ablauf{position:relative;height:600vh;background:var(--schwarz)}
-.ablauf-buehne{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.rast{position:absolute;left:0;width:1px;height:1px;pointer-events:none;top:calc(var(--p) * (100% - 100vh));top:calc(var(--p) * (100% - 100lvh))}
+html.einrasten{scroll-snap-type:y proximity}
+html.einrasten .rast{scroll-snap-align:start}
+.ablauf-buehne{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden}
 .ablauf-bild{position:absolute;inset:0;overflow:hidden;backface-visibility:hidden}
 .ablauf-bild img{width:100%;height:100%;object-fit:cover;backface-visibility:hidden}
 .ablauf-buehne::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.82) 0%,rgba(0,0,0,.3) 45%,rgba(0,0,0,.45) 100%);pointer-events:none}
 .ablauf-oben{position:absolute;z-index:2;top:calc(52px + 34px);left:0;right:0;text-align:center;padding:0 var(--rand-r) 0 var(--rand)}
 .ablauf-oben h2{font-size:clamp(30px,3.6vw,48px)}
-.ablauf-text{position:absolute;z-index:2;left:0;right:0;bottom:clamp(96px,15vh,150px);display:grid;place-items:center;padding:0 var(--rand-r) 0 var(--rand)}
+.ablauf-text{position:absolute;z-index:2;left:0;right:0;bottom:clamp(96px,15vh,150px);bottom:calc(clamp(96px,15vh,150px) + 100lvh - 100svh);display:grid;place-items:center;padding:0 var(--rand-r) 0 var(--rand)}
 .schritt{grid-area:1/1;text-align:center;max-width:780px;opacity:0}
 .schritt span{display:inline-block;font-size:14px;font-weight:650;color:#111;background:var(--verlauf);padding:5px 12px;border-radius:999px;margin-bottom:14px}
 .schritt h3{font-size:clamp(46px,7vw,100px);font-weight:700;letter-spacing:-.045em;line-height:1}
@@ -178,7 +190,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 .leiste::after{height:calc((100% - 30px) * var(--f,0));background:linear-gradient(180deg,#ffd43b,#ff9f0a)}
 .leiste b{position:relative;z-index:1;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:650;background:rgba(0,0,0,.6);color:rgba(255,255,255,.75);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.4);transition:background .3s,color .3s,box-shadow .3s}
 .leiste b.an{background:var(--verlauf);color:#111;box-shadow:none}
-.scroll-hinweis{position:absolute;z-index:3;left:50%;bottom:clamp(22px,4vh,40px);transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;font-size:13px;font-weight:600;color:rgba(255,255,255,.85);white-space:nowrap;transition:opacity .35s}
+.scroll-hinweis{position:absolute;z-index:3;left:50%;bottom:clamp(22px,4vh,40px);bottom:calc(clamp(22px,4vh,40px) + 100lvh - 100svh);transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;font-size:13px;font-weight:600;color:rgba(255,255,255,.85);white-space:nowrap;transition:opacity .35s}
 .scroll-hinweis svg{width:22px;height:22px;color:var(--gelb);animation:runter 1.5s ease-in-out infinite}
 @keyframes runter{0%,100%{transform:translateY(-3px);opacity:.55}50%{transform:translateY(5px);opacity:1}}
 
@@ -279,17 +291,24 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 
 /* Scroll-Animationen direkt im Browser (laufen synchron mit dem Scrollen) */
 .sda .hero{view-timeline:--hero block}
-.sda .hero-bild{transform-origin:50% 0;animation:hero-bild linear both;animation-timeline:--hero;animation-range:contain 0% contain 50%;animation-timing-function:cubic-bezier(.33,.9,.4,1)}
-@keyframes hero-bild{from{transform:translate3d(0,var(--top,60vh),0) scale(var(--k,.86))}to{transform:translate3d(0,0,0) scale(1)}}
-.sda .hero-bild img{transform-origin:50% 50%;animation:hero-zoom linear both;animation-timeline:--hero;animation-range:contain 0% contain 50%}
-@keyframes hero-zoom{from{transform:scale(1.12)}to{transform:scale(1)}}
+.sda .vorhang i{animation:linear both;animation-timeline:--hero;animation-range:contain 0% contain 44%;animation-timing-function:cubic-bezier(.5,0,.2,1)}
+.sda .vorhang .v-oben{animation-name:v-oben}
+.sda .vorhang .v-links{animation-name:v-links}
+.sda .vorhang .v-rechts{animation-name:v-rechts}
+.sda .vorhang .v-ecke.l{animation-name:v-ecke-l}
+.sda .vorhang .v-ecke.r{animation-name:v-ecke-r}
+.sda .vorhang .v-streifen{animation-name:v-streifen}
+@keyframes v-oben{to{transform:translate3d(0,calc(-100% - 14px),0)}}
+@keyframes v-links{to{transform:translate3d(-100%,0,0)}}
+@keyframes v-rechts{to{transform:translate3d(100%,0,0)}}
+@keyframes v-ecke-l{to{transform:translate3d(calc(-1 * var(--seite) - 1px),calc(-1 * var(--top) - 15px),0)}}
+@keyframes v-ecke-r{to{transform:translate3d(calc(var(--seite) + 1px),calc(-1 * var(--top) - 15px),0)}}
+@keyframes v-streifen{to{transform:translate3d(0,calc(-1 * var(--top) - 15px),0)}}
 .sda .hero-kopf{animation:hero-kopf linear both;animation-timeline:--hero;animation-range:contain 0% contain 11%}
 @keyframes hero-kopf{to{opacity:0;transform:translate3d(0,-60px,0) scale(.96)}}
-.sda .hero-buehne::before{animation:aus linear both;animation-timeline:--hero;animation-range:contain 0% contain 18%}
 @keyframes aus{to{opacity:0}}
-.sda .hero-zeile{animation:hero-zeile linear both;animation-timeline:--hero;animation-range:contain 50% contain 66%}
-@keyframes hero-zeile{from{opacity:0;transform:translate3d(0,30px,0)}to{opacity:1;transform:translate3d(0,0,0)}}
-.sda .hero-bild::after{opacity:1;animation:ein linear both;animation-timeline:--hero;animation-range:contain 50% contain 66%}
+.sda .hero-zeile{animation:ein linear both;animation-timeline:--hero;animation-range:contain 40% contain 52%}
+.sda .hero-bild::after{opacity:1;animation:ein linear both;animation-timeline:--hero;animation-range:contain 36% contain 52%}
 @keyframes ein{from{opacity:0}to{opacity:1}}
 .sda .aussage .w{transition:none;animation:wort linear both;animation-timeline:view();animation-range:cover 22% cover 42%}
 @keyframes wort{from{color:#3a3a3c}to{color:#f5f5f7}}
@@ -297,17 +316,15 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 @keyframes wort-akzent{from{opacity:.28}to{opacity:1}}
 .sda .ablauf{view-timeline:--ablauf block}
 .sda .ablauf-bild:nth-child(n+2){animation:bild-rein linear both;animation-timeline:--ablauf;animation-timing-function:cubic-bezier(.33,1,.68,1)}
-.sda .ablauf-bild:nth-child(n+2) img{animation:bild-gegen linear both,bild-zoom linear both;animation-timeline:--ablauf,--ablauf;animation-timing-function:cubic-bezier(.33,1,.68,1),linear}
-.sda .ablauf-bild:first-child img{animation:bild-zoom linear both;animation-timeline:--ablauf;animation-range:contain 0% contain 30%}
+.sda .ablauf-bild:nth-child(n+2) img{animation:bild-gegen linear both;animation-timeline:--ablauf;animation-timing-function:cubic-bezier(.33,1,.68,1)}
 .sda .ablauf-bild:nth-child(2){animation-range:contain 19.5% contain 27.5%}
-.sda .ablauf-bild:nth-child(2) img{animation-range:contain 19.5% contain 27.5%,contain 19.5% contain 55%}
+.sda .ablauf-bild:nth-child(2) img{animation-range:contain 19.5% contain 27.5%}
 .sda .ablauf-bild:nth-child(3){animation-range:contain 44.5% contain 52.5%}
-.sda .ablauf-bild:nth-child(3) img{animation-range:contain 44.5% contain 52.5%,contain 44.5% contain 80%}
+.sda .ablauf-bild:nth-child(3) img{animation-range:contain 44.5% contain 52.5%}
 .sda .ablauf-bild:nth-child(4){animation-range:contain 69.5% contain 77.5%}
-.sda .ablauf-bild:nth-child(4) img{animation-range:contain 69.5% contain 77.5%,contain 69.5% contain 100%}
+.sda .ablauf-bild:nth-child(4) img{animation-range:contain 69.5% contain 77.5%}
 @keyframes bild-rein{from{transform:translate3d(0,100%,0)}to{transform:translate3d(0,0,0)}}
 @keyframes bild-gegen{from{translate:0 -55%}to{translate:0 0}}
-@keyframes bild-zoom{from{scale:1.1}to{scale:1}}
 .sda .schritt{opacity:0;animation:linear both;animation-timeline:--ablauf}
 .sda .schritt:nth-child(1){opacity:1;animation-name:schritt-1;animation-range:contain 0% contain 23.5%}
 .sda .schritt:nth-child(2){animation-name:schritt-mitte;animation-range:contain 23% contain 48.5%}
@@ -414,6 +431,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
         <ul class="hero-fakten"><li><b>15+</b> Jahre auf dem Bau</li><li><b>DEKRA</b>-zertifiziert</li><li><b>Bremerhaven</b>, Cuxhaven, Bremen &amp; Umgebung</li></ul>
       </div>
       <div class="hero-bild" id="hero-bild"><img src="img/baustelle-abend-800.webp" srcset="img/baustelle-abend-480.webp 480w, img/baustelle-abend-800.webp 800w, img/baustelle-abend-1200.webp 1200w, img/baustelle-abend-1800.webp 1800w" sizes="100vw" alt="Baustelle mit Kränen in der Abenddämmerung" width="2400" height="1350" fetchpriority="high" id="hero-img"></div>
+      <div class="vorhang" id="vorhang" aria-hidden="true"><i class="v-streifen"></i><i class="v-links"></i><i class="v-rechts"></i><i class="v-ecke l"></i><i class="v-ecke r"></i><i class="v-oben"></i></div>
       <div class="hero-zeile" id="hero-zeile">
         <h2>Über 15 Jahre auf dem Bau.</h2>
         <p>Als Unternehmer, Bauleiter und Projektmanager.</p>
@@ -444,6 +462,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
   </section>
 
   <section class="ablauf" id="ablauf" aria-labelledby="a-titel">
+    <i class="rast" style="--p:0"></i><i class="rast" style="--p:.36"></i><i class="rast" style="--p:.61"></i><i class="rast" style="--p:.885"></i>
     <div class="ablauf-buehne" id="ablauf-buehne">
       <div class="ablauf-bild"><img decoding="async" class="lz" src="img/phase-vorbereitung-800.webp" srcset="img/phase-vorbereitung-480.webp 480w, img/phase-vorbereitung-800.webp 800w, img/phase-vorbereitung-1200.webp 1200w, img/phase-vorbereitung-1800.webp 1800w" sizes="100vw" alt="Große Baustelle von oben" width="1600" height="900" loading="lazy"></div>
       <div class="ablauf-bild"><img decoding="async" class="lz" src="img/phase-rohbau-800.webp" srcset="img/phase-rohbau-480.webp 480w, img/phase-rohbau-800.webp 800w, img/phase-rohbau-1200.webp 1200w, img/phase-rohbau-1800.webp 1800w" sizes="100vw" alt="Rohbau aus Mauerwerk mit Gerüst" width="1600" height="1068" loading="lazy"></div>
@@ -650,34 +669,23 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
     startOben = heroKopf.offsetTop + heroKopf.offsetHeight + (mob ? 30 : 50);
     seite = mob ? 18 : Math.max(24, (W - Math.min(W * .84, 1320)) / 2);
   };
-  const heroBuehne = $('hero-buehne');
-  const heroMasse = () => {
-    const W = heroBuehne.clientWidth;
-    return {k: (W - 2 * seite) / W, top: startOben};
-  };
+  const heroBuehne = $('hero-buehne'), vorhang = $('vorhang');
   /* Ersatz für Browser ohne Scroll-Animationen: direkt an die Scrollposition gekoppelt */
   const heroSetzen = p => {
-    const H = heroBuehne.clientHeight, m = heroMasse();
-    const e = ease(klemm(p / .5));
-    const k = m.k + (1 - m.k) * e, oben = m.top * (1 - e), r = 12 * (1 - e), z = 1.12 - .12 * e;
-    heroBild.style.transformOrigin = '50% 0';
-    heroBild.style.transform = 'translate3d(0,' + oben.toFixed(2) + 'px,0) scale(' + k.toFixed(5) + ')';
-    heroImg.style.transformOrigin = '50% 50%';
-    heroImg.style.transform = 'scale(' + z.toFixed(4) + ')';
+    const e = ease(klemm(p / .44));
+    vorhang.style.setProperty('--e', e.toFixed(4));
     const t = klemm(p / .11);
     heroKopf.style.opacity = (1 - t).toFixed(3);
     heroKopf.style.transform = 'translate3d(0,' + (-t * 60).toFixed(1) + 'px,0) scale(' + (1 - t * .04).toFixed(4) + ')';
-    heroBuehne.style.setProperty('--glow', (1 - t).toFixed(3));
-    const zz = sanft(klemm((p - .5) / .16));
+    const zz = sanft(klemm((p - .4) / .12));
     heroZeile.style.opacity = zz.toFixed(3);
-    heroZeile.style.transform = 'translate3d(0,' + ((1 - zz) * 30).toFixed(1) + 'px,0)';
-    heroBild.style.setProperty('--abd', zz.toFixed(3));
+    heroBild.style.setProperty('--abd', sanft(klemm((p - .36) / .16)).toFixed(3));
   };
-  const heroVars = () => { heroMessen(); const m = heroMasse(); heroBild.style.setProperty('--k', m.k.toFixed(5)); heroBild.style.setProperty('--top', m.top.toFixed(1) + 'px'); };
-  if (sda) heroVars();
-  else {
-    heroMessen(); heroSetzen(0);
-    if (anim) ST.create({trigger: hero, start: 'top top', end: 'bottom bottom', onUpdate: s => heroSetzen(s.progress), onRefresh: s => { heroMessen(); heroSetzen(s.progress); }});
+  const heroVars = () => { heroMessen(); vorhang.style.setProperty('--top', startOben.toFixed(1) + 'px'); vorhang.style.setProperty('--seite', seite.toFixed(1) + 'px'); };
+  heroVars();
+  if (!sda) {
+    heroSetzen(0);
+    if (anim) ST.create({trigger: hero, start: 'top top', end: 'bottom bottom', onUpdate: s => heroSetzen(s.progress), onRefresh: s => { heroVars(); heroSetzen(s.progress); }});
     else heroSetzen(.6);
   }
 
@@ -764,13 +772,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
     if (anim) ST.create({trigger: ablauf, start: 'top top', end: 'bottom bottom', onUpdate: s => ablaufSetzen(s.progress)});
   }
 
-  /* Auf Handy und Tablet: Nach dem Ausrollen gleitet die Seite weich zur nächsten Szene in Scrollrichtung,
-     damit man im Startbild und im Ablauf nie auf einem halben Übergang stehen bleibt */
-  if (anim && !lenis) {
-    const rast = (trigger, punkte) => ST.create({trigger, start: 'top top', end: 'bottom bottom', snap: {snapTo: punkte, directional: true, inertia: false, delay: .12, duration: {min: .4, max: .9}, ease: 'power2.inOut'}});
-    rast(hero, [0, .8, 1]);
-    rast(ablauf, [0, .36, .61, .885, 1]);
-  }
+  /* Auf Handy und Tablet rastet der Ablauf nativ bei jedem Schritt ein (CSS-Scroll-Snap, vom Gerät selbst gerechnet) */
+  if (!lenis && !ruhig) document.documentElement.classList.add('einrasten');
 
   /* Region: leichte Parallaxe */
   if (anim && !sda) G.fromTo('#region-bild', {yPercent: -6}, {yPercent: 6, ease: 'none', scrollTrigger: {trigger: '#region', start: 'top bottom', end: 'bottom top', scrub: true}});
@@ -811,8 +814,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
   addEventListener('hashchange', route);
   route();
 
-  const fertig = () => { heroMessen(); if (sda) heroVars(); if (ST) ST.refresh(); navPruefen(); kartePruefen(); };
-  addEventListener('resize', () => { heroMessen(); if (sda) heroVars(); kartePruefen(); });
+  const fertig = () => { heroVars(); if (ST) ST.refresh(); navPruefen(); kartePruefen(); };
+  addEventListener('resize', () => { heroVars(); kartePruefen(); });
   (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(fertig, fertig);
   addEventListener('load', fertig);
 }
