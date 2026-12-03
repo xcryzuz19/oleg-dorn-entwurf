@@ -433,6 +433,26 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 .einfach .region.da .region-bild img{transform:none}
 .einfach .aussage .w{transition:color .45s ease}
 @media (prefers-reduced-motion:reduce){.einfach .ablauf-bild::before,.mb{display:none}.einfach .schritt,.hero-zeile{opacity:1;transform:none}.einfach .ablauf-bild img,.einfach .region-bild img,.hero-bild img{transform:none}}
+/* Handy und Tablet: Ablauf blättert Schritt für Schritt */
+html.blaettern{scroll-snap-type:y proximity}
+html.blaettern .ablauf{height:100vh;height:100lvh;padding:0;scroll-snap-align:start}
+html.blaettern .ablauf-buehne{position:relative;display:block;height:100%;overflow:hidden;padding:0}
+html.blaettern .ablauf-buehne::after,html.blaettern .ablauf-text{display:none}
+html.blaettern .ablauf-oben{position:absolute;top:calc(52px + 34px);padding:0 var(--rand-r) 0 var(--rand);pointer-events:none}
+.stufen{position:absolute;inset:0;overflow:hidden;scroll-snap-type:y mandatory;scrollbar-width:none}
+.stufen::-webkit-scrollbar{display:none}
+.stufen.aktiv{overflow-y:auto}
+.stufe{position:relative;height:100%;overflow:hidden;scroll-snap-align:start;scroll-snap-stop:always}
+html.blaettern .stufe .ablauf-bild{position:absolute;inset:0;aspect-ratio:auto;max-height:none;border-radius:0;-webkit-mask-image:none;mask-image:none;visibility:visible;animation:none!important;transform:none!important}
+html.blaettern .stufe .ablauf-bild::before{display:none}
+html.blaettern .stufe .ablauf-bild::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.82) 0%,rgba(0,0,0,.3) 45%,rgba(0,0,0,.45) 100%)}
+html.blaettern .stufe .ablauf-bild img{animation:none!important;transform:none!important;translate:none!important}
+html.blaettern .stufe .schritt{position:absolute;z-index:2;left:0;right:0;bottom:clamp(96px,15vh,150px);bottom:calc(clamp(96px,15vh,150px) + 100lvh - 100svh);margin:0 auto;max-width:calc(780px + var(--rand) + var(--rand-r));padding:0 var(--rand-r) 0 var(--rand);text-align:center;visibility:visible;animation:none!important;opacity:0;transform:translate3d(0,26px,0);transition:opacity .55s ease .08s,transform .8s cubic-bezier(.2,.8,.2,1) .08s}
+html.blaettern .stufe .schritt.da{opacity:1;transform:none}
+html.blaettern .leiste,html.blaettern .scroll-hinweis{display:flex;pointer-events:none}
+html.blaettern .ablauf .leiste::after{height:calc(100% - 30px);transform-origin:50% 0;animation:none!important;transform:scaleY(var(--f,0));transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+html.blaettern .scroll-hinweis{animation:none!important;opacity:1}
+@media (max-width:640px){html.blaettern .ablauf .leiste::after{height:calc(100% - 26px)}}
 </style>
 </head>
 <body>
@@ -677,6 +697,9 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
   if (einfach) document.documentElement.classList.add('einfach');
   const sda = !einfach && sdaOk;
   if (sda) document.documentElement.classList.add('sda');
+  /* Handy und Tablet: der Ablauf blättert Schritt für Schritt, wie eine Bildergalerie */
+  const blaettern = touch && !ruhig;
+  if (blaettern) document.documentElement.classList.add('blaettern');
   /* Einblenden beim Erscheinen: einmalig und zeitbasiert, unabhängig von der Scrollgeschwindigkeit */
   const beimErscheinen = (els, fn, schwelle = .2) => {
     if (!('IntersectionObserver' in window)) { els.forEach(fn); return; }
@@ -829,7 +852,33 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
     const akt = Math.min(3, Math.floor(p * 4 + .1));
     punkteL.forEach((d, i) => d.classList.toggle('an', i <= akt));
   };
-  if (sda) { addEventListener('scroll', punkteSetzen, {passive: true}); punkteSetzen(); }
+  if (blaettern) {
+    /* Jeder Schritt ist eine eigene Seite. Das Gerät blättert selbst: ein Wischer, ein Schritt. */
+    const buehne = $('ablauf-buehne'), stufen = document.createElement('div'), n = bilder.length;
+    stufen.className = 'stufen';
+    bilder.forEach((b, i) => { const s = document.createElement('div'); s.className = 'stufe'; s.append(b, schritte[i]); stufen.appendChild(s); });
+    buehne.prepend(stufen);
+    let akt = -1, bereit = false;
+    const setze = i => {
+      if (i === akt) return; akt = i;
+      punkteL.forEach((d, k) => d.classList.toggle('an', k <= i));
+      leiste.style.setProperty('--f', (i / (n - 1)).toFixed(4));
+      schritte.forEach((st, k) => st.classList.toggle('da', k === i));
+    };
+    const welche = () => { if (bereit) setze(klemm(Math.round(stufen.scrollTop / Math.max(1, stufen.clientHeight)), 0, n - 1)); };
+    stufen.addEventListener('scroll', welche, {passive: true});
+    /* Geblättert wird erst, wenn der Abschnitt oben eingerastet ist. Vorher und nach dem letzten Schritt scrollt die Seite. */
+    const einrasten = () => stufen.classList.toggle('aktiv', Math.abs(ablauf.getBoundingClientRect().top) < 4);
+    addEventListener('scroll', einrasten, {passive: true});
+    addEventListener('resize', einrasten);
+    einrasten();
+    /* Alle vier Bilder rechtzeitig laden, damit beim Blättern nichts nachlädt */
+    const vorladen = () => bilder.forEach(b => { b.firstElementChild.loading = 'eager'; });
+    if ('IntersectionObserver' in window) { const io = new IntersectionObserver(e => { if (e[0].isIntersecting) { vorladen(); io.disconnect(); } }, {rootMargin: '150% 0px'}); io.observe(ablauf); }
+    else vorladen();
+    beimErscheinen([ablauf], () => { bereit = true; welche(); }, .4);
+  }
+  else if (sda) { addEventListener('scroll', punkteSetzen, {passive: true}); punkteSetzen(); }
   else if (einfach) {
     const schritteListe = [...document.querySelectorAll('.schritt')];
     beimErscheinen(bilder, b => { const i = bilder.indexOf(b); b.classList.add('da'); if (schritteListe[i]) schritteListe[i].classList.add('da'); }, .25);
