@@ -13,7 +13,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="robots" content="noindex, nofollow">
-<meta name="description" content="Oleg Dorn, selbstständiger Bauunternehmer und Bauingenieur. Bauleitung, Bauüberwachung und Projektkoordination in Bremerhaven, Cuxhaven, Bremen und Umgebung.">
+<meta name="description" content="Oleg Dorn, selbstständiger Bauunternehmer und Bauleiter. Bauleitung, Bauüberwachung und Projektkoordination in Bremerhaven, Cuxhaven, Bremen und Umgebung.">
 <link rel="icon" type="image/svg+xml" href="logo/varianten/icon-dunkel.svg">
 <link rel="preload" as="image" href="img/baustelle-abend-1200.webp" imagesrcset="img/baustelle-abend-480.webp 480w, img/baustelle-abend-800.webp 800w, img/baustelle-abend-1200.webp 1200w, img/baustelle-abend-1800.webp 1800w" imagesizes="100vw" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -86,7 +86,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 .nav-ausklapp a{padding:14px 0;border-bottom:1px solid rgba(255,255,255,.12);text-decoration:none;font-size:17px;color:#f5f5f7}
 
 /* Hero */
-.hero{position:relative;z-index:1;height:310vh;background:var(--schwarz)}
+.hero{position:relative;z-index:1;height:270vh;background:var(--schwarz)}
 .hero-buehne{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden}
 .hero-kopf{position:absolute;z-index:4;left:0;right:0;top:calc(52px + clamp(26px,6vh,80px));display:grid;justify-items:center;text-align:center;padding:0 var(--rand-r) 0 var(--rand)}
 .hero-buehne{background:#0c0c0d}
@@ -290,7 +290,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 
 /* Scroll-Animationen direkt im Browser (laufen synchron mit dem Scrollen) */
 .sda .hero{view-timeline:--hero block}
-.sda .vorhang i{animation:linear both;animation-timeline:--hero;animation-range:contain 0% contain 44%;animation-timing-function:cubic-bezier(.5,0,.2,1)}
+.sda .vorhang i{animation:linear both;animation-timeline:--hero;animation-range:contain 0% contain 58%;animation-timing-function:cubic-bezier(.5,0,.2,1)}
 .sda .vorhang .v-oben{animation-name:v-oben}
 .sda .vorhang .v-links{animation-name:v-links}
 .sda .vorhang .v-rechts{animation-name:v-rechts}
@@ -303,11 +303,11 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 @keyframes v-ecke-l{to{transform:translate3d(calc(-1 * var(--seite) - 1px),calc(-1 * var(--top) - 15px),0)}}
 @keyframes v-ecke-r{to{transform:translate3d(calc(var(--seite) + 1px),calc(-1 * var(--top) - 15px),0)}}
 @keyframes v-streifen{to{transform:translate3d(0,calc(-1 * var(--top) - 15px),0)}}
-.sda .hero-kopf{animation:hero-kopf linear both;animation-timeline:--hero;animation-range:contain 0% contain 11%}
+.sda .hero-kopf{animation:hero-kopf linear both;animation-timeline:--hero;animation-range:contain 0% contain 14%}
 @keyframes hero-kopf{to{opacity:0;transform:translate3d(0,-60px,0) scale(.96)}}
 @keyframes aus{to{opacity:0}}
-.sda .hero-zeile{animation:ein linear both;animation-timeline:--hero;animation-range:contain 40% contain 52%}
-.sda .hero-bild::after{opacity:1;animation:ein linear both;animation-timeline:--hero;animation-range:contain 36% contain 52%}
+.sda .hero-zeile{animation:ein linear both;animation-timeline:--hero;animation-range:contain 56% contain 76%}
+.sda .hero-bild::after{opacity:1;animation:ein linear both;animation-timeline:--hero;animation-range:contain 52% contain 76%}
 @keyframes ein{from{opacity:0}to{opacity:1}}
 .sda .aussage .w{transition:none;animation:wort linear both;animation-timeline:view();animation-range:cover 22% cover 42%}
 @keyframes wort{from{color:#3a3a3c}to{color:#f5f5f7}}
@@ -348,7 +348,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 }
 @media (max-width:640px){
   body{font-size:16px}
-  .hero{height:290vh}
+  .hero{height:270vh}
   .hero h1{font-size:clamp(34px,9.7vw,56px)}
   .hero-unter{font-size:16px;margin-top:16px}
   .hero-aktion{margin-top:20px;gap:10px}
@@ -433,25 +433,25 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 .einfach .region.da .region-bild img{transform:none}
 .einfach .aussage .w{transition:color .45s ease}
 @media (prefers-reduced-motion:reduce){.einfach .ablauf-bild::before,.mb{display:none}.einfach .schritt,.hero-zeile{opacity:1;transform:none}.einfach .ablauf-bild img,.einfach .region-bild img,.hero-bild img{transform:none}}
-/* Handy und Tablet: Ablauf blättert Schritt für Schritt */
+/* Handy und Tablet: Ablauf blättert Schritt für Schritt. Ein Wischer ist ein Schritt, die Bilder wechseln zeitgesteuert. */
 html.blaettern{scroll-snap-type:y proximity}
 html.blaettern .ablauf{height:100vh;height:100lvh;padding:0;scroll-snap-align:start}
-html.blaettern .ablauf-buehne{position:relative;display:block;height:100%;overflow:hidden;padding:0}
-html.blaettern .ablauf-buehne::after,html.blaettern .ablauf-text{display:none}
-html.blaettern .ablauf-oben{position:absolute;top:calc(52px + 34px);padding:0 var(--rand-r) 0 var(--rand);pointer-events:none}
-.stufen{position:absolute;inset:0;overflow:hidden;scroll-snap-type:y mandatory;scrollbar-width:none}
-.stufen::-webkit-scrollbar{display:none}
-.stufen.aktiv{overflow-y:auto}
-.stufe{position:relative;height:100%;overflow:hidden;scroll-snap-align:start;scroll-snap-stop:always}
-html.blaettern .stufe .ablauf-bild{position:absolute;inset:0;aspect-ratio:auto;max-height:none;border-radius:0;-webkit-mask-image:none;mask-image:none;visibility:visible;animation:none!important;transform:none!important}
-html.blaettern .stufe .ablauf-bild::before{display:none}
-html.blaettern .stufe .ablauf-bild::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.82) 0%,rgba(0,0,0,.3) 45%,rgba(0,0,0,.45) 100%)}
-html.blaettern .stufe .ablauf-bild img{animation:none!important;transform:none!important;translate:none!important}
-html.blaettern .stufe .schritt{position:absolute;z-index:2;left:0;right:0;bottom:clamp(96px,15vh,150px);bottom:calc(clamp(96px,15vh,150px) + 100lvh - 100svh);margin:0 auto;max-width:calc(780px + var(--rand) + var(--rand-r));padding:0 var(--rand-r) 0 var(--rand);text-align:center;visibility:visible;animation:none!important;opacity:0;transform:translate3d(0,26px,0);transition:opacity .55s ease .08s,transform .8s cubic-bezier(.2,.8,.2,1) .08s}
-html.blaettern .stufe .schritt.da{opacity:1;transform:none}
-html.blaettern .leiste,html.blaettern .scroll-hinweis{display:flex;pointer-events:none}
-html.blaettern .ablauf .leiste::after{height:calc(100% - 30px);transform-origin:50% 0;animation:none!important;transform:scaleY(var(--f,0));transition:transform .7s cubic-bezier(.2,.8,.2,1)}
-html.blaettern .scroll-hinweis{animation:none!important;opacity:1}
+html.blaettern .ablauf .ablauf-buehne{position:relative;display:block;height:100%;overflow:hidden;padding:0}
+html.blaettern .ablauf .ablauf-buehne::after{display:block}
+html.blaettern .ablauf .ablauf-oben{position:absolute;top:calc(52px + 28px);top:calc(52px + 28px + (100lvh - 100svh) / 2);padding:0 var(--rand-r) 0 var(--rand)}
+html.blaettern .ablauf .ablauf-bild{position:absolute;inset:0;top:0;aspect-ratio:auto;max-height:none;border-radius:0;-webkit-mask-image:none;mask-image:none;visibility:visible;animation:none!important;transform:translate3d(0,100%,0);transition:transform 1s cubic-bezier(.76,0,.24,1)}
+html.blaettern .ablauf .ablauf-bild img{animation:none!important;translate:none!important;transform:translate3d(0,-50%,0);transition:transform 1s cubic-bezier(.76,0,.24,1),opacity .7s ease}
+html.blaettern .ablauf .ablauf-bild:first-child,html.blaettern .ablauf .ablauf-bild:first-child img,html.blaettern .ablauf .ablauf-bild.oben,html.blaettern .ablauf .ablauf-bild.oben img{transform:none}
+html.blaettern .ablauf .ablauf-bild::before,html.blaettern .ablauf .ablauf-bild::after{display:none}
+html.blaettern .ablauf .ablauf-text{display:grid}
+html.blaettern .ablauf .schritt{grid-area:1/1;position:relative;z-index:auto;align-self:auto;max-width:780px;padding:0;visibility:visible;animation:none!important;opacity:0;transform:translate3d(0,32px,0);transition:opacity .35s ease,transform .5s cubic-bezier(.4,0,.2,1)}
+html.blaettern .ablauf .schritt.vorbei{transform:translate3d(0,-32px,0)}
+html.blaettern .ablauf .schritt.da{opacity:1;transform:none;transition:opacity .6s ease .42s,transform .9s cubic-bezier(.2,.8,.2,1) .42s}
+html.blaettern .ablauf .leiste,html.blaettern .ablauf .scroll-hinweis{display:flex}
+html.blaettern .ablauf .leiste b{cursor:pointer}
+html.blaettern .ablauf .leiste::after{height:calc(100% - 30px);transform-origin:50% 0;animation:none!important;transform:scaleY(var(--f,0));transition:transform 1s cubic-bezier(.76,0,.24,1)}
+html.blaettern .ablauf .scroll-hinweis{animation:none!important;opacity:1}
+@media (max-width:1000px){html.blaettern .ablauf .schritt h3{font-size:clamp(42px,12vw,60px)}}
 @media (max-width:640px){html.blaettern .ablauf .leiste::after{height:calc(100% - 26px)}}
 </style>
 </head>
@@ -496,7 +496,7 @@ html.blaettern .scroll-hinweis{animation:none!important;opacity:1}
         <p class="hero-unter">Bauleitung, Bauüberwachung und Projektkoordination für private und gewerbliche Bauherren. In Bremerhaven, Cuxhaven, Bremen und der ganzen Umgebung.</p>
         <div class="hero-aktion">
           <a class="knopf eckig" href="#kontakt">Projekt anfragen <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 10h12.5M11 4.5l5.5 5.5-5.5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-          <a class="knopf eckig hellrand" href="tel:+4917612345678"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.5 9.4 3l1.6 4.2-2 1.4a11 11 0 0 0 6.4 6.4l1.4-2 4.2 1.6-.5 2.8c-.2.9-1 1.6-1.9 1.6C10.9 19 5 13.1 5 5.4c0-.9.7-1.7 1.6-1.9Z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg><span class="lang">0176 12345678</span><span class="kurz">Anrufen</span></a>
+          <a class="knopf eckig hellrand" href="tel:+4915201393936"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.5 9.4 3l1.6 4.2-2 1.4a11 11 0 0 0 6.4 6.4l1.4-2 4.2 1.6-.5 2.8c-.2.9-1 1.6-1.9 1.6C10.9 19 5 13.1 5 5.4c0-.9.7-1.7 1.6-1.9Z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg><span class="lang">01520 1393936</span><span class="kurz">Anrufen</span></a>
         </div>
         <ul class="hero-fakten"><li><b>15+</b> Jahre auf dem Bau</li><li><b>DEKRA</b>-zertifiziert</li><li><b>Bremerhaven</b>, Cuxhaven, Bremen &amp; Umgebung</li></ul>
       </div>
@@ -510,7 +510,7 @@ html.blaettern .scroll-hinweis{animation:none!important;opacity:1}
   </section>
 
   <section class="aussage" aria-label="Über meine Arbeit">
-    <p id="aussage">Ich bin selbstständiger Bauunternehmer und Bauingenieur. Ich leite Baustellen so, dass am Ende steht, was geplant war. <span class="akzent">Im Zeitplan.</span> <span class="akzent">In der vereinbarten Qualität.</span> Mit einem Ansprechpartner, der erreichbar bleibt.</p>
+    <p id="aussage">Ich bin selbstständiger Bauunternehmer und Bauleiter. Ich leite Baustellen so, dass am Ende steht, was geplant war. <span class="akzent">Im Zeitplan.</span> <span class="akzent">In der vereinbarten Qualität.</span> Mit einem Ansprechpartner, der erreichbar bleibt.</p>
   </section>
 
   <section class="leistungen hellbereich" id="leistungen" aria-labelledby="l-titel">
@@ -569,12 +569,12 @@ html.blaettern .scroll-hinweis{animation:none!important;opacity:1}
     </div>
     <div class="person-bild ein">
       <img decoding="async" class="lz" src="img/oleg-dorn-stehend-800.webp" srcset="img/oleg-dorn-stehend-480.webp 480w, img/oleg-dorn-stehend-800.webp 800w, img/oleg-dorn-stehend-1086.webp 1086w" sizes="(max-width:640px) 90vw, 620px" alt="Oleg Dorn" width="1086" height="1448" loading="lazy">
-      <div class="person-name"><b>Oleg Dorn</b><span>Bauunternehmer, Bauingenieur, Bauleiter</span></div>
+      <div class="person-name"><b>Oleg Dorn</b><span>Bauunternehmer, Bauleiter, Projektmanager</span></div>
     </div>
     <div class="fakten">
       <div class="fakt ein"><b>Selbstständig</b><span>mit eigenem Bauunternehmen</span></div>
       <div class="fakt ein"><b>15+ Jahre</b><span>im Hoch- und Tiefbau</span></div>
-      <div class="fakt ein"><b>Bauingenieur</b><span>Bauleitung, Bauüberwachung, Projektmanagement</span></div>
+      <div class="fakt ein"><b>Projektleitung</b><span>Bauleitung, Bauüberwachung, Koordination aller Gewerke</span></div>
       <div class="fakt ein"><b>DEKRA</b><span>zertifiziert für Bauschadenbewertung im Hochbau</span></div>
     </div>
     <p class="person-text ein">Ich kenne die Baustelle aus beiden Blickwinkeln: <b>als ausführender Unternehmer und als Bauleiter auf der Seite des Bauherrn.</b> Diese Erfahrung bringe ich in jedes Projekt ein, mit einer strukturierten Arbeitsweise und persönlicher Betreuung.</p>
@@ -606,9 +606,9 @@ html.blaettern .scroll-hinweis{animation:none!important;opacity:1}
       <h2 id="k-titel">Lassen Sie uns über Ihr Projekt sprechen.</h2>
       <p>Persönlich und unverbindlich. Ich melde mich meistens noch am selben Tag.</p>
     </div>
-    <a class="telefon ein" href="tel:+4917612345678"><span class="verlauf-tief">0176 12345678</span></a>
+    <a class="telefon ein" href="tel:+4915201393936"><span class="verlauf-tief">01520 1393936</span></a>
     <div class="kanaele ein">
-      <a class="knopf" href="https://wa.me/4917612345678">WhatsApp</a>
+      <a class="knopf" href="https://wa.me/4915201393936">WhatsApp</a>
       <a class="knopf rand" href="mailto:kontakt@olegdorn.de">kontakt@olegdorn.de</a>
     </div>
     <form class="formular ein" id="anfrage" novalidate>
@@ -637,12 +637,12 @@ html.blaettern .scroll-hinweis{animation:none!important;opacity:1}
 <footer class="fuss">
   <div class="fuss-in">
     <img class="fuss-logo" src="logo/varianten/quer-akzent.svg" alt="Oleg Dorn Bauleitung" width="300" height="70">
-    <p class="fuss-hinweis">Entwurf. Telefonnummer und E-Mail sind Platzhalter. Die Baustellenfotos sind Platzhalter von Unsplash und werden durch Fotos aus eigenen Projekten ersetzt.</p>
+    <p class="fuss-hinweis">Entwurf. Die E-Mail-Adresse ist ein Platzhalter. Die Baustellenfotos sind Platzhalter von Unsplash und werden durch Fotos aus eigenen Projekten ersetzt.</p>
     <div class="fuss-spalten">
       <div><h4>Leistungen</h4><ul><li><a href="#leistungen">Bauleitung</a></li><li><a href="#leistungen">Bauüberwachung</a></li><li><a href="#leistungen">Projektkoordination</a></li><li><a href="#schaden">Bauschadenbewertung</a></li></ul></div>
       <div><h4>Bereiche</h4><ul><li><a href="#bereiche">Hochbau</a></li><li><a href="#bereiche">Wohnungsbau</a></li><li><a href="#bereiche">Sanierung</a></li><li><a href="#bereiche">Innenausbau</a></li></ul></div>
       <div><h4>Region</h4><ul><li>Cuxhaven</li><li>Bremerhaven</li><li>Bremen und Umland</li></ul></div>
-      <div><h4>Kontakt</h4><ul><li><a href="tel:+4917612345678">0176 12345678</a></li><li><a href="mailto:kontakt@olegdorn.de">kontakt@olegdorn.de</a></li><li><a href="https://wa.me/4917612345678">WhatsApp</a></li></ul></div>
+      <div><h4>Kontakt</h4><ul><li><a href="tel:+4915201393936">01520 1393936</a></li><li><a href="mailto:kontakt@olegdorn.de">kontakt@olegdorn.de</a></li><li><a href="https://wa.me/4915201393936">WhatsApp</a></li></ul></div>
     </div>
     <div class="fuss-unten"><span>Copyright © 2026 Oleg Dorn. Alle Rechte vorbehalten.</span><nav><a href="#impressum">Impressum</a><a href="#datenschutz">Datenschutz</a></nav></div>
   </div>
@@ -656,9 +656,9 @@ html.blaettern .scroll-hinweis{animation:none!important;opacity:1}
       <h3>Angaben gemäß § 5 DDG</h3>
       <p>Oleg Dorn<br>Anschrift folgt</p>
       <h3>Kontakt</h3>
-      <p>Telefon: +49 176 12345678<br>E-Mail: kontakt@olegdorn.de</p>
+      <p>Telefon: +49 1520 1393936<br>E-Mail: kontakt@olegdorn.de</p>
       <h3>Berufsbezeichnung</h3>
-      <p>Bauingenieur. DEKRA-zertifizierter Sachverständiger für Bauschadenbewertung im Hochbau.</p>
+      <p>Bauunternehmer. DEKRA-zertifizierter Sachverständiger für Bauschadenbewertung im Hochbau.</p>
       <h3>Umsatzsteuer</h3>
       <p>Umsatzsteuer-Identifikationsnummer folgt.</p>
     </div>
@@ -756,14 +756,14 @@ html.blaettern .scroll-hinweis{animation:none!important;opacity:1}
   const heroBuehne = $('hero-buehne'), vorhang = $('vorhang');
   /* Ersatz für Browser ohne Scroll-Animationen: direkt an die Scrollposition gekoppelt */
   const heroSetzen = p => {
-    const e = ease(klemm(p / .44));
+    const e = ease(klemm(p / .58));
     vorhang.style.setProperty('--e', e.toFixed(4));
-    const t = klemm(p / .11);
+    const t = klemm(p / .14);
     heroKopf.style.opacity = (1 - t).toFixed(3);
     heroKopf.style.transform = 'translate3d(0,' + (-t * 60).toFixed(1) + 'px,0) scale(' + (1 - t * .04).toFixed(4) + ')';
-    const zz = sanft(klemm((p - .4) / .12));
+    const zz = sanft(klemm((p - .56) / .2));
     heroZeile.style.opacity = zz.toFixed(3);
-    heroBild.style.setProperty('--abd', sanft(klemm((p - .36) / .16)).toFixed(3));
+    heroBild.style.setProperty('--abd', sanft(klemm((p - .52) / .24)).toFixed(3));
   };
   const heroVars = () => { heroMessen(); vorhang.style.setProperty('--top', startOben.toFixed(1) + 'px'); vorhang.style.setProperty('--seite', seite.toFixed(1) + 'px'); };
   heroVars();
@@ -853,30 +853,67 @@ html.blaettern .scroll-hinweis{animation:none!important;opacity:1}
     punkteL.forEach((d, i) => d.classList.toggle('an', i <= akt));
   };
   if (blaettern) {
-    /* Jeder Schritt ist eine eigene Seite. Das Gerät blättert selbst: ein Wischer, ein Schritt. */
-    const buehne = $('ablauf-buehne'), stufen = document.createElement('div'), n = bilder.length;
-    stufen.className = 'stufen';
-    bilder.forEach((b, i) => { const s = document.createElement('div'); s.className = 'stufe'; s.append(b, schritte[i]); stufen.appendChild(s); });
-    buehne.prepend(stufen);
-    let akt = -1, bereit = false;
+    /* Ein Wischer, ein Schritt. Solange der Abschnitt den Bildschirm ausfüllt, fängt die Seite den Wischer ab
+       und blättert genau einen Schritt weiter. Vor Schritt 1 und nach Schritt 4 scrollt die Seite ganz normal. */
+    const n = bilder.length;
+    let akt = 0, bereit = false;
     const setze = i => {
-      if (i === akt) return; akt = i;
-      punkteL.forEach((d, k) => d.classList.toggle('an', k <= i));
-      leiste.style.setProperty('--f', (i / (n - 1)).toFixed(4));
-      schritte.forEach((st, k) => st.classList.toggle('da', k === i));
+      akt = klemm(i, 0, n - 1);
+      bilder.forEach((b, k) => b.classList.toggle('oben', k <= akt));
+      punkteL.forEach((d, k) => d.classList.toggle('an', bereit && k <= akt));
+      leiste.style.setProperty('--f', (akt / (n - 1)).toFixed(4));
+      schritte.forEach((st, k) => { st.classList.toggle('da', bereit && k === akt); st.classList.toggle('vorbei', k < akt); });
     };
-    const welche = () => { if (bereit) setze(klemm(Math.round(stufen.scrollTop / Math.max(1, stufen.clientHeight)), 0, n - 1)); };
-    stufen.addEventListener('scroll', welche, {passive: true});
-    /* Geblättert wird erst, wenn der Abschnitt oben eingerastet ist. Vorher und nach dem letzten Schritt scrollt die Seite. */
-    const einrasten = () => stufen.classList.toggle('aktiv', Math.abs(ablauf.getBoundingClientRect().top) < 4);
-    addEventListener('scroll', einrasten, {passive: true});
-    addEventListener('resize', einrasten);
-    einrasten();
+    /* Füllt der Abschnitt den sichtbaren Bereich? Auf dem iPhone ist er etwas höher als der Bereich über der Safari-Leiste. */
+    const lage = () => {
+      const r = ablauf.getBoundingClientRect(), h = innerHeight;
+      if (r.top > 3) return r.top < h * .4 ? 'drunter' : '';
+      if (r.bottom >= h - 3) return 'voll';
+      if (r.bottom > h * .85) return 'fast';
+      return r.bottom > h * .6 ? 'drueber' : '';
+    };
+    let y0 = 0, x0 = 0, modus = '', erledigt = false, ausrichten = false;
+    ablauf.addEventListener('touchstart', e => {
+      erledigt = false; ausrichten = false;
+      modus = e.touches.length === 1 ? '' : 'aus';
+      if (!modus) { y0 = e.touches[0].clientY; x0 = e.touches[0].clientX; }
+    }, {passive: true});
+    ablauf.addEventListener('touchmove', e => {
+      if (modus === 'aus') return;
+      if (e.touches.length !== 1) { modus = 'aus'; return; }
+      const t = e.touches[0], dy = y0 - t.clientY, dx = x0 - t.clientX;
+      if (!modus) {
+        if (Math.abs(dy) < 3 && Math.abs(dx) < 3) return;
+        if (Math.abs(dx) > Math.abs(dy)) { modus = 'aus'; return; }
+        const vor = dy > 0, l = lage();
+        if (l === 'voll' || l === 'fast') { modus = (vor ? akt < n - 1 : akt > 0) ? 'blaettern' : 'aus'; ausrichten = l === 'fast'; }
+        else { modus = (l === 'drunter' && vor) || (l === 'drueber' && !vor) ? 'ausrichten' : 'aus'; ausrichten = true; }
+        if (modus === 'aus') return;
+      }
+      if (e.cancelable) e.preventDefault();
+      if (!erledigt && Math.abs(dy) > 24) {
+        erledigt = true;
+        if (modus === 'blaettern') setze(akt + (dy > 0 ? 1 : -1));
+      }
+    }, {passive: false});
+    ablauf.addEventListener('touchend', () => {
+      if (modus && modus !== 'aus' && ausrichten && erledigt) scrollTo({top: ablauf.getBoundingClientRect().top + scrollY, behavior: 'smooth'});
+      modus = '';
+    }, {passive: true});
+    ablauf.addEventListener('touchcancel', () => { modus = ''; }, {passive: true});
+    punkteL.forEach((d, k) => d.addEventListener('click', () => { bereit = true; setze(k); }));
+    /* Von oben kommend beginnt der Ablauf bei Schritt 1, von unten kommend bei Schritt 4 */
+    addEventListener('scroll', () => {
+      const r = ablauf.getBoundingClientRect();
+      if (r.top >= innerHeight && akt !== 0) setze(0);
+      else if (r.bottom <= 0 && akt !== n - 1) setze(n - 1);
+    }, {passive: true});
     /* Alle vier Bilder rechtzeitig laden, damit beim Blättern nichts nachlädt */
     const vorladen = () => bilder.forEach(b => { b.firstElementChild.loading = 'eager'; });
     if ('IntersectionObserver' in window) { const io = new IntersectionObserver(e => { if (e[0].isIntersecting) { vorladen(); io.disconnect(); } }, {rootMargin: '150% 0px'}); io.observe(ablauf); }
     else vorladen();
-    beimErscheinen([ablauf], () => { bereit = true; welche(); }, .4);
+    setze(0);
+    beimErscheinen([ablauf], () => { bereit = true; setze(akt); }, .4);
   }
   else if (sda) { addEventListener('scroll', punkteSetzen, {passive: true}); punkteSetzen(); }
   else if (einfach) {
