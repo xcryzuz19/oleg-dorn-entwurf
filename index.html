@@ -999,12 +999,24 @@ html.blaettern .aussage{margin-top:-19vh;padding-top:calc(19vh + clamp(40px,8vh,
   /* Formular */
   $('anfrage').addEventListener('submit', e => {
     e.preventDefault();
-    const m = $('f-meldung'), pflicht = ['f-name', 'f-mail', 'f-text'].map($);
+    const form = e.currentTarget, m = $('f-meldung'), pflicht = ['f-name', 'f-mail', 'f-text'].map($);
     pflicht.forEach(f => f.setAttribute('aria-invalid', String(!f.value.trim())));
     const ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test($('f-mail').value.trim());
     if (!ok) $('f-mail').setAttribute('aria-invalid', 'true');
-    m.textContent = (pflicht.some(f => !f.value.trim()) || !ok || !$('f-ds').checked) ? 'Bitte Name, gültige E-Mail, Nachricht und Einwilligung angeben.' : 'Vorschau: Das Formular wird erst in der WordPress-Version verschickt.';
     m.hidden = false;
+    if (pflicht.some(f => !f.value.trim()) || !ok || !$('f-ds').checked) { m.textContent = 'Bitte Name, gültige E-Mail, Nachricht und Einwilligung angeben.'; return; }
+    /* WordPress: Anfrage per E-Mail verschicken (window.OD kommt vom Theme) */
+    if (!(window.OD && OD.rest)) { m.textContent = 'Vorschau: Das Formular wird erst in der WordPress-Version verschickt.'; return; }
+    const knopf = form.querySelector('button[type=submit]'), daten = new FormData(form);
+    daten.append('einwilligung', '1');
+    daten.append('ts', String(OD.ts || ''));
+    knopf.disabled = true;
+    m.textContent = 'Wird gesendet …';
+    fetch(OD.rest, {method: 'POST', body: daten, credentials: 'omit'})
+      .then(r => r.json().catch(() => ({})).then(d => { if (!r.ok) throw new Error(d && d.message || ''); }))
+      .then(() => { form.reset(); m.textContent = 'Danke! Ihre Anfrage ist angekommen. Ich melde mich so schnell wie möglich.'; })
+      .catch(err => { m.textContent = (err.message || 'Die Anfrage konnte gerade nicht gesendet werden.') + ' Rufen Sie mich gern direkt an: 01520 1393936.'; })
+      .finally(() => { knopf.disabled = false; });
   });
 
   /* Impressum, Datenschutz */
