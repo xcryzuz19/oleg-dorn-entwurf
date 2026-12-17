@@ -35,7 +35,7 @@ for extern in ('fonts.googleapis.com', 'fonts.gstatic.com', 'cdnjs.cloudflare.co
         sys.exit(f'Externer Verweis auf {extern} im Inhalt, bitte prüfen.')
 
 # ---------- Bild- und Logo-Pfade auf das Theme umstellen ----------
-dateien = {'logo/varianten/icon-dunkel.svg', 'logo/varianten/quer-akzent.svg'}
+dateien = {'logo/varianten/icon-dunkel.svg', 'logo/varianten/zeichen-akzent-negativ.svg'}
 def pfade(html):
     def attr(m):
         teile = []

@@ -2,7 +2,7 @@
 /* Alle übrigen Adressen (z. B. weitere Seiten oder „nicht gefunden“) im schlichten Layout */
 get_header(); ?>
 <div class="od-seite">
-	<header class="od-kopf"><a href="<?php echo esc_url(home_url('/')); ?>"><img src="<?php echo esc_url(get_template_directory_uri() . '/assets/logo/varianten/quer-akzent.svg'); ?>" alt="Oleg Dorn" width="300" height="70"></a></header>
+	<header class="od-kopf"><a href="<?php echo esc_url(home_url('/')); ?>" aria-label="Oleg Dorn, zur Startseite"><img src="<?php echo esc_url(get_template_directory_uri() . '/assets/logo/varianten/zeichen-akzent-negativ.svg'); ?>" alt="" width="120" height="64"><span>Oleg Dorn</span></a></header>
 	<main class="od-inhalt">
 	<?php if (is_404()) : ?>
 		<h1>Seite nicht gefunden.</h1>

@@ -1,7 +1,8 @@
 /* Schlichtes Layout für alle Seiten außer der Startseite */
 .od-seite{min-height:100vh;background:#000;color:#f5f5f7;font-family:var(--font,"Mona Sans",sans-serif);display:flex;flex-direction:column}
 .od-kopf{padding:22px 24px;border-bottom:1px solid rgba(255,255,255,.12)}
-.od-kopf img{height:40px;width:auto;display:block}
+.od-kopf a{display:inline-flex;align-items:center;gap:12px;color:#f5f5f7;text-decoration:none;font-weight:650;font-size:20px;letter-spacing:-.01em}
+.od-kopf img{height:26px;width:auto;display:block}
 .od-inhalt{flex:1;width:100%;max-width:760px;margin:0 auto;padding:clamp(48px,10vh,120px) 24px;font-size:18px;line-height:1.6}
 .od-inhalt h1{font-size:clamp(36px,6vw,64px);line-height:1.05;letter-spacing:-.02em;margin:0 0 24px}
 .od-inhalt h2{font-size:28px;margin:40px 0 12px}
