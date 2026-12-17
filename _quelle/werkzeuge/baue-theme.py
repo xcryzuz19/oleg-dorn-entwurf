@@ -7,7 +7,7 @@ Ergebnis im Ausgabe-Ordner:
   oleg-dorn.sha256      Prüfsumme der ZIP (für das Selbst-Update)
   startseite.html       Inhalt der WordPress-Seite „Startseite“ (HTML-Block)
 """
-import hashlib, os, re, shutil, sys, time, zipfile
+import hashlib, html, json, os, re, shutil, sys, time, zipfile
 
 QUELLE, ZIEL = sys.argv[1:3]
 W = os.path.dirname(os.path.abspath(__file__))
@@ -15,12 +15,13 @@ THEME = 'oleg-dorn'
 T = os.path.join(ZIEL, THEME)
 A = f'/wp-content/themes/{THEME}/assets/'
 VERSION = '1.0.' + time.strftime('%y%m%d%H%M')
-TITEL = 'Oleg Dorn | Bauleitung und Bauüberwachung'
 
 shutil.rmtree(T, ignore_errors=True)
 os.makedirs(os.path.join(T, 'assets'), exist_ok=True)
 s = open(os.path.join(QUELLE, 'index.html'), encoding='utf-8').read()
 beschreibung = re.search(r'<meta name="description" content="([^"]+)">', s).group(1)
+TITEL = html.unescape(re.search(r'<title>(.*?)</title>', s).group(1))
+ld = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', s, re.S).group(1))
 
 # ---------- Teile der Vorschau ----------
 css = s[s.index('<style>') + 7: s.index('</style>')]
@@ -30,12 +31,12 @@ rumpf = s[start:ende].strip()
 j0 = s.index('<script>', ende) + len('<script>')
 js = s[j0: s.rindex('</script>')].strip()
 preload = re.search(r'<link rel="preload" as="image"[^>]*>', s).group(0)
-for extern in ('fonts.googleapis.com', 'fonts.gstatic.com', 'cdnjs.cloudflare.com', 'cdn.jsdelivr.net', 'unsplash'):
+for extern in ('fonts.googleapis.com', 'fonts.gstatic.com', 'cdnjs.cloudflare.com', 'cdn.jsdelivr.net', 'images.unsplash.com'):
     if extern in rumpf or extern in css or extern in js:
         sys.exit(f'Externer Verweis auf {extern} im Inhalt, bitte prüfen.')
 
 # ---------- Bild- und Logo-Pfade auf das Theme umstellen ----------
-dateien = {'logo/varianten/icon-dunkel.svg', 'logo/varianten/zeichen-akzent-negativ.svg'}
+dateien = {'logo/varianten/icon-dunkel.svg', 'logo/varianten/zeichen-akzent-negativ.svg', 'logo/od-icon-512.png'}
 def pfade(html):
     def attr(m):
         teile = []
@@ -73,6 +74,11 @@ for lib in ('gsap.min.js', 'ScrollTrigger.min.js', 'lenis.min.js'):
 seite_css = open(os.path.join(W, 'theme', 'seite.css'), encoding='utf-8').read()
 open(os.path.join(T, 'assets', 'site.css'), 'w', encoding='utf-8').write('\n'.join(faces) + '\n' + css.strip() + '\n' + seite_css)
 open(os.path.join(T, 'assets', 'site.js'), 'w', encoding='utf-8').write(js + '\n')
+shutil.copy(os.path.join(W, 'theme', 'assets.htaccess'), os.path.join(T, 'assets', '.htaccess'))
+
+# ---------- Strukturierte Daten (aus dem Kopf der Quelle) ----------
+os.makedirs(os.path.join(T, 'inc'), exist_ok=True)
+open(os.path.join(T, 'inc', 'ld.json'), 'w', encoding='utf-8').write(json.dumps(ld, ensure_ascii=False, separators=(',', ':')))
 
 # ---------- PHP-Dateien ----------
 def php_str(x):

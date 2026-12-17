@@ -1,8 +1,15 @@
-<title>Oleg Dorn Bausachverständiger</title>
+<title>Bauleitung in Bremerhaven, Cuxhaven &amp; Bremen | Oleg Dorn</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="description" content="Oleg Dorn, selbstständiger Bauunternehmer und Bauleiter. Bauleitung, Bauüberwachung und Projektkoordination in Bremerhaven, Cuxhaven, Bremen und Umgebung.">
 <link rel="icon" type="image/svg+xml" href="logo/varianten/icon-dunkel.svg">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"GeneralContractor","@id":"https://dornoleg.de/#unternehmen","name":"Oleg Dorn","url":"https://dornoleg.de/","logo":"https://dornoleg.de/wp-content/themes/oleg-dorn/assets/logo/od-icon-512.png","image":"https://dornoleg.de/wp-content/themes/oleg-dorn/assets/og-image.jpg","description":"Bauleitung, Bauüberwachung und Projektkoordination für private und gewerbliche Bauherren in Bremerhaven, Cuxhaven, Bremen und Umgebung.","telephone":"+49 1520 1393936","email":"kontakt@dornoleg.de","areaServed":[{"@type":"City","name":"Bremerhaven"},{"@type":"City","name":"Cuxhaven"},{"@type":"City","name":"Bremen"}],"knowsAbout":["Bauleitung","Bauüberwachung","Projektkoordination","Bauschadenbewertung","Hochbau","Wohnungsbau","Sanierung","Innenausbau"],"founder":{"@id":"https://dornoleg.de/#oleg-dorn"}},
+{"@type":"Person","@id":"https://dornoleg.de/#oleg-dorn","name":"Oleg Dorn","jobTitle":"Bauunternehmer und Bauleiter","worksFor":{"@id":"https://dornoleg.de/#unternehmen"},"hasCredential":{"@type":"EducationalOccupationalCredential","name":"DEKRA-zertifizierter Sachverständiger für Bauschadenbewertung im Hochbau","recognizedBy":{"@type":"Organization","name":"DEKRA"}}},
+{"@type":"WebSite","@id":"https://dornoleg.de/#website","url":"https://dornoleg.de/","name":"Oleg Dorn","inLanguage":"de-DE","publisher":{"@id":"https://dornoleg.de/#unternehmen"}}
+]}
+</script>
 <link rel="preload" as="image" href="img/baustelle-abend-1200.webp" imagesrcset="img/baustelle-abend-480.webp 480w, img/baustelle-abend-800.webp 800w, img/baustelle-abend-1200.webp 1200w, img/baustelle-abend-1800.webp 1800w" imagesizes="100vw" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -272,6 +279,16 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 .recht-blatt h2{font-size:clamp(30px,3vw,40px)}
 .recht-blatt h3{font-size:17px;margin-top:8px;letter-spacing:-.01em}
 .recht-blatt p{color:var(--grau)}
+.recht-blatt a{color:var(--amber);text-decoration:underline;text-underline-offset:2px}
+.recht-blatt strong{color:var(--ink)}
+.recht-blatt h2{hyphens:manual}
+.recht-blatt .stand{font-size:13px;margin-top:8px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+/* Ohne JavaScript: Impressum und Datenschutz am Seitenende lesbar */
+html:not(.js) .recht,html:not(.js) .recht [hidden]{display:block}
+html:not(.js) .recht{position:static;background:none;-webkit-backdrop-filter:none;backdrop-filter:none;padding:0 16px 40px}
+html:not(.js) .recht-blatt{max-height:none;margin:0 auto}
+html:not(.js) .recht .zu{display:none}
 .zu{justify-self:end;width:36px;height:36px;border-radius:50%;border:0;background:var(--hell);cursor:pointer;font-size:20px;line-height:1;color:var(--ink)}
 
 
@@ -621,7 +638,7 @@ html.blaettern .aussage{margin-top:-19vh;padding-top:calc(19vh + clamp(40px,8vh,
     <a class="telefon ein" href="tel:+4915201393936"><span class="verlauf-tief">01520 1393936</span></a>
     <div class="kanaele ein">
       <a class="knopf" href="https://wa.me/4915201393936">WhatsApp</a>
-      <a class="knopf rand" href="mailto:kontakt@olegdorn.de">kontakt@olegdorn.de</a>
+      <a class="knopf rand" href="mailto:kontakt@dornoleg.de">kontakt@dornoleg.de</a>
     </div>
     <form class="formular ein" id="anfrage" novalidate>
       <h3>Oder schreiben Sie mir.</h3>
@@ -640,6 +657,7 @@ html.blaettern .aussage{margin-top:-19vh;padding-top:calc(19vh + clamp(40px,8vh,
       <label class="f"><input type="email" id="f-mail" name="email" autocomplete="email" placeholder=" " required><span>E-Mail</span></label>
       <label class="f"><textarea id="f-text" name="nachricht" placeholder=" " required></textarea><span>Ihr Vorhaben in ein paar Sätzen</span></label>
       <label class="check"><input type="checkbox" id="f-ds" required><span>Ich bin einverstanden, dass meine Angaben zur Bearbeitung der Anfrage gespeichert werden. Mehr in der <a href="#datenschutz">Datenschutzerklärung</a>.</span></label>
+      <label class="hp" aria-hidden="true">Bitte leer lassen<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
       <p class="meldung" id="f-meldung" hidden></p>
       <button class="knopf" type="submit">Anfrage senden</button>
     </form>
@@ -653,31 +671,54 @@ html.blaettern .aussage{margin-top:-19vh;padding-top:calc(19vh + clamp(40px,8vh,
       <div><h4>Leistungen</h4><ul><li><a href="#leistungen">Bauleitung</a></li><li><a href="#leistungen">Bauüberwachung</a></li><li><a href="#leistungen">Projektkoordination</a></li><li><a href="#schaden">Bauschadenbewertung</a></li></ul></div>
       <div><h4>Bereiche</h4><ul><li><a href="#bereiche">Hochbau</a></li><li><a href="#bereiche">Wohnungsbau</a></li><li><a href="#bereiche">Sanierung</a></li><li><a href="#bereiche">Innenausbau</a></li></ul></div>
       <div><h4>Region</h4><ul><li>Cuxhaven</li><li>Bremerhaven</li><li>Bremen und Umland</li></ul></div>
-      <div><h4>Kontakt</h4><ul><li><a href="tel:+4915201393936">01520 1393936</a></li><li><a href="mailto:kontakt@olegdorn.de">kontakt@olegdorn.de</a></li><li><a href="https://wa.me/4915201393936">WhatsApp</a></li></ul></div>
+      <div><h4>Kontakt</h4><ul><li><a href="tel:+4915201393936">01520 1393936</a></li><li><a href="mailto:kontakt@dornoleg.de">kontakt@dornoleg.de</a></li><li><a href="https://wa.me/4915201393936">WhatsApp</a></li></ul></div>
     </div>
     <div class="fuss-unten"><span>Copyright © 2026 Oleg Dorn. Alle Rechte vorbehalten.</span><nav><a href="#impressum">Impressum</a><a href="#datenschutz">Datenschutz</a></nav></div>
   </div>
 </footer>
 
 <div class="recht" id="recht" hidden>
-  <div class="recht-blatt" role="dialog" aria-modal="true" aria-label="Rechtliche Hinweise">
+  <div class="recht-blatt" role="dialog" aria-modal="true" aria-label="Rechtliche Hinweise" data-lenis-prevent>
     <button class="zu" id="recht-zu" aria-label="Schließen">×</button>
     <div id="impressum-inhalt" hidden>
       <h2>Impressum</h2>
       <h3>Angaben gemäß § 5 DDG</h3>
-      <p>Oleg Dorn<br>Anschrift folgt</p>
+      <p>Oleg Dorn<br><!-- ANSCHRIFT -->Anschrift folgt</p>
       <h3>Kontakt</h3>
-      <p>Telefon: +49 1520 1393936<br>E-Mail: kontakt@olegdorn.de</p>
-      <h3>Berufsbezeichnung</h3>
-      <p>Bauunternehmer. DEKRA-zertifizierter Sachverständiger für Bauschadenbewertung im Hochbau.</p>
+      <p>Telefon: <a href="tel:+4915201393936">+49 1520 1393936</a><br>E-Mail: <a href="mailto:kontakt@dornoleg.de">kontakt@dornoleg.de</a><br>WhatsApp: <a href="https://wa.me/4915201393936">+49 1520 1393936</a></p>
+      <h3>Tätigkeit</h3>
+      <p>Bauunternehmer und Bauleiter: Bauleitung, Bauüberwachung und Projektkoordination. DEKRA-zertifizierter Sachverständiger für Bauschadenbewertung im Hochbau.</p>
       <h3>Umsatzsteuer</h3>
-      <p>Umsatzsteuer-Identifikationsnummer folgt.</p>
+      <p>Umsatzsteuer-Identifikationsnummer gemäß § 27a Umsatzsteuergesetz: <!-- UST-ID -->folgt</p>
+      <h3>Verbraucherstreitbeilegung</h3>
+      <p>Ich bin nicht bereit und nicht verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.</p>
+      <h3>Bildnachweis</h3>
+      <p>Foto Wohnungsbau: eigenes Projekt. Weitere Fotos: Unsplash (unsplash.com).</p>
     </div>
     <div id="datenschutz-inhalt" hidden>
-      <h2>Datenschutz</h2>
-      <p>Die vollständige Datenschutzerklärung wird mit der WordPress-Version ergänzt.</p>
-      <h3>Verantwortlich</h3>
-      <p>Oleg Dorn, Anschrift folgt, kontakt@olegdorn.de</p>
+      <h2>Datenschutz&shy;erklärung</h2>
+      <p>Ihre Daten sind bei mir in guten Händen. Diese Website kommt ohne Cookies, ohne Analyse- und Werbedienste und ohne eingebundene Inhalte fremder Anbieter aus. Schriften und Skripte werden vom eigenen Server geladen. Personenbezogene Daten verarbeite ich nur, soweit das für den Betrieb der Website oder die Bearbeitung Ihrer Anfrage nötig ist.</p>
+      <h3>1. Verantwortlicher</h3>
+      <p>Oleg Dorn<br><!-- ANSCHRIFT -->Anschrift folgt<br>Telefon: <a href="tel:+4915201393936">+49 1520 1393936</a><br>E-Mail: <a href="mailto:kontakt@dornoleg.de">kontakt@dornoleg.de</a></p>
+      <h3>2. Hosting und Server-Protokolle</h3>
+      <p>Die Website liegt bei der IONOS SE, Elgendorfer Str. 57, 56410 Montabaur. Bei jedem Aufruf verarbeitet der Server technisch notwendige Daten, die Ihr Browser übermittelt: IP-Adresse, Datum und Uhrzeit, aufgerufene Seite, zuvor besuchte Seite (Referrer) sowie Browser und Betriebssystem. Das ist nötig, um die Website auszuliefern und ihre Sicherheit und Stabilität zu gewährleisten. Rechtsgrundlage ist mein berechtigtes Interesse nach Art. 6 Abs. 1 lit. f DSGVO. Die Protokolle werden nur für einen begrenzten Zeitraum gespeichert und danach gelöscht.</p>
+      <h3>3. Verschlüsselung</h3>
+      <p>Die Verbindung zu dieser Website ist per TLS verschlüsselt. Sie erkennen das an „https://“ in der Adresszeile Ihres Browsers.</p>
+      <h3>4. Kontaktformular</h3>
+      <p>Wenn Sie mir über das Formular schreiben, verarbeite ich Ihre Angaben (Art des Vorhabens, Name, E-Mail-Adresse, Nachricht und freiwillig Ihre Telefonnummer), um Ihre Anfrage zu beantworten. Die Anfrage wird mir per E-Mail zugestellt und nicht in der Datenbank der Website gespeichert. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO, wenn Ihre Anfrage auf einen Auftrag zielt, im Übrigen Ihre Einwilligung (Art. 6 Abs. 1 lit. a DSGVO), die Sie jederzeit mit Wirkung für die Zukunft widerrufen können.</p>
+      <p>Zum Schutz vor massenhaften Spam-Anfragen speichert die Website für eine Stunde einen verschlüsselten Kennwert, der aus Ihrer IP-Adresse gebildet wird und keinen Rückschluss auf die Adresse zulässt (Art. 6 Abs. 1 lit. f DSGVO).</p>
+      <h3>5. Kontakt per E-Mail, Telefon und WhatsApp</h3>
+      <p>Wenn Sie mich per E-Mail oder Telefon erreichen, verarbeite ich Ihre Angaben, um Ihr Anliegen zu bearbeiten (Art. 6 Abs. 1 lit. b DSGVO bei Auftragsanfragen, sonst Art. 6 Abs. 1 lit. f DSGVO).</p>
+      <p>Der WhatsApp-Knopf ist ein einfacher Link. Erst wenn Sie ihn antippen, öffnet sich WhatsApp, ein Dienst der WhatsApp Ireland Limited, Merrion Road, Dublin 4, Irland. Dann gelten die Datenschutzbestimmungen von WhatsApp. Dabei können Daten auch in die USA übermittelt werden. Wenn Sie das nicht möchten, erreichen Sie mich per Telefon, E-Mail oder Formular.</p>
+      <h3>6. Speicherdauer</h3>
+      <p>Ich lösche Ihre Anfrage, sobald sie erledigt ist, es sei denn, gesetzliche Aufbewahrungspflichten nach Handels- und Steuerrecht stehen dem entgegen. Kommt ein Auftrag zustande, gelten diese Fristen für die Vertragsunterlagen.</p>
+      <h3>7. Ihre Rechte</h3>
+      <p>Sie haben das Recht auf Auskunft über Ihre gespeicherten Daten (Art. 15 DSGVO), auf Berichtigung (Art. 16), Löschung (Art. 17), Einschränkung der Verarbeitung (Art. 18) und Datenübertragbarkeit (Art. 20). Eine Einwilligung können Sie jederzeit mit Wirkung für die Zukunft widerrufen (Art. 7 Abs. 3 DSGVO). Eine kurze Nachricht an <a href="mailto:kontakt@dornoleg.de">kontakt@dornoleg.de</a> genügt.</p>
+      <p><strong>Widerspruchsrecht:</strong> Soweit ich Daten auf Grundlage von Art. 6 Abs. 1 lit. f DSGVO verarbeite, können Sie dem aus Gründen, die sich aus Ihrer besonderen Situation ergeben, jederzeit widersprechen (Art. 21 DSGVO).</p>
+      <p>Außerdem haben Sie das Recht, sich bei einer Datenschutz-Aufsichtsbehörde zu beschweren (Art. 77 DSGVO), zum Beispiel in dem Bundesland, in dem Sie wohnen.</p>
+      <h3>8. Pflicht zur Angabe</h3>
+      <p>Ihre Angaben sind freiwillig. Ohne Name, E-Mail-Adresse und Nachricht kann ich eine Anfrage über das Formular aber nicht beantworten. Eine automatisierte Entscheidungsfindung oder Profilbildung findet nicht statt.</p>
+      <p class="stand">Stand: Dezember 2026</p>
     </div>
   </div>
 </div>

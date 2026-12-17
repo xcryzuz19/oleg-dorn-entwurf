@@ -50,6 +50,7 @@ add_action('wp_head', function () {
 	$a = get_template_directory_uri() . '/assets/';
 	echo '<link rel="icon" href="' . esc_url($a . 'logo/varianten/icon-dunkel.svg') . '" type="image/svg+xml">' . "\n";
 	echo '<link rel="preload" href="' . esc_url($a . 'fonts/mona-sans-latin.woff2') . '" as="font" type="font/woff2" crossorigin>' . "\n";
+	echo '<meta name="theme-color" content="#000000">' . "\n";
 	if (od_startinhalt() === null) return;
 	$url = home_url('/');
 	echo '<meta name="description" content="' . esc_attr(OD_BESCHREIBUNG) . '">' . "\n";
@@ -59,8 +60,10 @@ add_action('wp_head', function () {
 	echo '<meta property="og:url" content="' . esc_url($url) . '">' . "\n";
 	echo '<meta property="og:title" content="' . esc_attr(OD_TITEL) . '">' . "\n";
 	echo '<meta property="og:description" content="' . esc_attr(OD_BESCHREIBUNG) . '">' . "\n";
-	echo '<meta property="og:image" content="' . esc_url($a . 'og-image.jpg') . '"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">' . "\n";
+	echo '<meta property="og:image" content="' . esc_url($a . 'og-image.jpg') . '"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Oleg Dorn: Gebaut, wie geplant.">' . "\n";
 	echo '<meta name="twitter:card" content="summary_large_image">' . "\n";
+	$ld = @file_get_contents(__DIR__ . '/inc/ld.json');
+	if ($ld) echo '<script type="application/ld+json">' . $ld . '</script>' . "\n";
 	{{PRELOAD}}
 }, 1);
 
@@ -93,7 +96,7 @@ function od_anfrage(WP_REST_Request $req) {
 	if (!$ts) return new WP_Error('od_alt', 'Bitte laden Sie die Seite neu und senden Sie die Anfrage noch einmal.', ['status' => 400]);
 	if (time() - $ts < 3) return $ok;                                            // zu schnell ausgefüllt
 	$ip = isset($_SERVER['REMOTE_ADDR']) ? $_SERVER['REMOTE_ADDR'] : '';
-	$key = 'od_rl_' . md5($ip);
+	$key = 'od_rl_' . substr(hash_hmac('sha256', $ip, wp_salt('nonce')), 0, 32);   // nicht rückrechenbar
 	$n = (int) get_transient($key);
 	if ($n >= 6) return new WP_Error('od_limit', 'Es wurden in kurzer Zeit zu viele Anfragen gesendet.', ['status' => 429]);
 
@@ -174,3 +177,33 @@ function od_self_update(WP_REST_Request $req) {
 	if (function_exists('wp_cache_clear_cache')) wp_cache_clear_cache();
 	return ['ok' => true, 'version' => wp_get_theme('oleg-dorn')->get('Version')];
 }
+
+/* ---------- Sicherheit und Suchmaschinen ---------- */
+
+/* Kurze Adressen für Impressum und Datenschutz (z. B. für Visitenkarten oder Google) */
+add_action('template_redirect', function () {
+	if (is_author() || isset($_GET['author'])) { wp_safe_redirect(home_url('/'), 301); exit; }   // Benutzernamen nicht verraten
+	if (!is_404()) return;
+	$pfad = trim((string) wp_parse_url(isset($_SERVER['REQUEST_URI']) ? $_SERVER['REQUEST_URI'] : '', PHP_URL_PATH), '/');
+	$ziele = ['impressum' => 'impressum', 'datenschutz' => 'datenschutz', 'datenschutzerklaerung' => 'datenschutz', 'kontakt' => 'kontakt'];
+	if (isset($ziele[$pfad])) { wp_safe_redirect(home_url('/#' . $ziele[$pfad]), 301); exit; }
+}, 1);
+
+/* Benutzerliste der Schnittstelle nur für Angemeldete */
+add_filter('rest_endpoints', function ($e) {
+	if (!is_user_logged_in()) unset($e['/wp/v2/users'], $e['/wp/v2/users/(?P<id>[\d]+)']);
+	return $e;
+});
+add_filter('oembed_response_data', function ($d) { unset($d['author_name'], $d['author_url']); return $d; });
+
+/* Sitemap ohne Benutzer (wird nach der Freigabe unter /wp-sitemap.xml ausgegeben) */
+add_filter('wp_sitemaps_add_provider', function ($p, $name) { return $name === 'users' ? false : $p; }, 10, 2);
+
+/* Sicherheits-Header für Besucher */
+add_action('send_headers', function () {
+	if (is_admin()) return;
+	header('X-Content-Type-Options: nosniff');
+	header('Referrer-Policy: strict-origin-when-cross-origin');
+	header('X-Frame-Options: SAMEORIGIN');
+	header('Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()');
+});

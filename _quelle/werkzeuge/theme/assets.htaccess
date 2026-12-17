@@ -1,0 +1,12 @@
+# Oleg Dorn: Browser-Cache für Theme-Dateien (CSS/JS tragen eine Versionsnummer in der Adresse)
+<IfModule mod_expires.c>
+ExpiresActive On
+ExpiresByType font/woff2 "access plus 1 year"
+ExpiresByType text/css "access plus 1 year"
+ExpiresByType application/javascript "access plus 1 year"
+ExpiresByType text/javascript "access plus 1 year"
+ExpiresByType image/webp "access plus 7 days"
+ExpiresByType image/png "access plus 7 days"
+ExpiresByType image/jpeg "access plus 7 days"
+ExpiresByType image/svg+xml "access plus 7 days"
+</IfModule>

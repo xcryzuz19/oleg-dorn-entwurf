@@ -11,18 +11,20 @@ s = s.replace('<meta name="claude:viewport-fit-sides" content="cover">\n', '')
 i = s.index('</style>') + len('</style>')
 kopf, rumpf = s[:i], s[i:]
 
+import html as _html
+titel = _html.unescape(re.search(r'<title>(.*?)</title>', kopf).group(1))
+beschreibung = re.search(r'<meta name="description" content="([^"]+)">', kopf).group(1)
 og = '\n'.join([
     '<meta property="og:type" content="website">',
     f'<meta property="og:url" content="{URL}">',
-    '<meta property="og:title" content="Oleg Dorn | Bauleitung und Bauüberwachung">',
-    '<meta property="og:description" content="Bauleitung, Bauüberwachung und Projektkoordination in Bremerhaven, Cuxhaven, Bremen und Umgebung. Website-Entwurf.">',
+    f'<meta property="og:title" content="{_html.escape(titel)}">',
+    f'<meta property="og:description" content="{beschreibung}">',
     f'<meta property="og:image" content="{URL}og-image.jpg">',
     '<meta property="og:image:width" content="1200">',
     '<meta property="og:image:height" content="630">',
     '<meta name="twitter:card" content="summary_large_image">',
 ])
-kopf = kopf.replace('<title>Oleg Dorn Bausachverständiger</title>',
-                    '<title>Oleg Dorn | Bauleitung und Bauüberwachung</title>\n' + og)
+kopf = re.sub(r'(<title>.*?</title>)', lambda m: m.group(1) + '\n' + og, kopf, count=1)
 
 seite = ('<!doctype html>\n<html lang="de">\n<head>\n<meta charset="utf-8">\n'
          '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n'
