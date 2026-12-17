@@ -8,7 +8,7 @@ defined('ABSPATH') || exit;
 define('OD_VERSION', '{{VERSION}}');
 define('OD_TITEL', '{{TITEL}}');
 define('OD_BESCHREIBUNG', '{{BESCHREIBUNG}}');
-define('OD_ZIP', 'https://raw.githubusercontent.com/xcryzuz19/oleg-dorn-entwurf/main/wp/oleg-dorn.zip');
+define('OD_REPO_RAW', 'https://raw.githubusercontent.com/xcryzuz19/oleg-dorn-entwurf/');
 
 add_action('after_setup_theme', function () {
 	add_theme_support('title-tag');
@@ -159,7 +159,9 @@ function od_self_update(WP_REST_Request $req) {
 	require_once ABSPATH . 'wp-admin/includes/misc.php';
 	require_once ABSPATH . 'wp-admin/includes/theme.php';
 	require_once ABSPATH . 'wp-admin/includes/class-wp-upgrader.php';
-	$tmp = download_url(OD_ZIP . '?v=' . substr($sha, 0, 12), 120);
+	$ref = strtolower((string) $req->get_param('ref'));                       // Commit des Repositorys: umgeht den GitHub-Cache
+	if (!preg_match('/^[a-f0-9]{40}$/', $ref)) $ref = 'main';
+	$tmp = download_url(OD_REPO_RAW . $ref . '/wp/oleg-dorn.zip', 120);
 	if (is_wp_error($tmp)) return $tmp;
 	if (!hash_equals($sha, hash_file('sha256', $tmp))) { @unlink($tmp); return new WP_Error('od_sha', 'Prüfsumme stimmt nicht, Update abgebrochen.', ['status' => 409]); }
 	$skin = new WP_Ajax_Upgrader_Skin();

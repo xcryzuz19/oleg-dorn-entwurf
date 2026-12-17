@@ -9,7 +9,7 @@ set -e
 W=$(cd "$(dirname "$0")" && pwd); Q=$(dirname "$W"); R=$(dirname "$Q")
 B=${BUILD:-/tmp/oleg-bau}
 SITE=https://dornoleg.de
-ZIP_URL=https://raw.githubusercontent.com/xcryzuz19/oleg-dorn-entwurf/main/wp/oleg-dorn.zip
+ZIP_RAW=https://raw.githubusercontent.com/xcryzuz19/oleg-dorn-entwurf
 
 rm -rf "$B"; mkdir -p "$B"
 python3 -I "$W/baue-vorschau.py" "$Q" "$B/vorschau"
@@ -25,15 +25,18 @@ git diff --cached --quiet || git -c user.name="${GIT_NAME:-Claude}" -c user.emai
 git -c push.negotiate=true push -q origin main
 [ -n "$NUR_REPO" ] && { echo "Nur Repository aktualisiert."; exit 0; }
 
-# Warten, bis GitHub die neue ZIP ausliefert
-SHA=$(cat "$B/wp/oleg-dorn.sha256")
-for i in $(seq 1 36); do
-  [ "$(curl -s "$ZIP_URL?v=${SHA:0:12}" | sha256sum | cut -c1-64)" = "$SHA" ] && break
+# Theme-ZIP über die Commit-Adresse holen lassen (kein Cache-Problem); bei abweichender Prüfsumme kurz warten und erneut
+SHA=$(cat "$B/wp/oleg-dorn.sha256"); REF=$(git rev-parse HEAD)
+for i in $(seq 1 12); do
+  [ "$(curl -s "$ZIP_RAW/$REF/wp/oleg-dorn.zip" | sha256sum | cut -c1-64)" = "$SHA" ] && break
   sleep 5
 done
-
 echo "Theme-Update:"
-curl -sS -m 300 -X POST "$SITE/wp-json/oleg/v1/update" -H 'Content-Type: application/json' -d "{\"sha256\":\"$SHA\"}"; echo
+for i in $(seq 1 12); do
+  ANTWORT=$(curl -sS -m 300 -X POST "$SITE/wp-json/oleg/v1/update" -H 'Content-Type: application/json' -d "{\"sha256\":\"$SHA\",\"ref\":\"$REF\"}")
+  echo "$ANTWORT"
+  case "$ANTWORT" in *od_sha*) sleep 30 ;; *) break ;; esac
+done
 
 # Seite „Startseite“ anlegen oder aktualisieren und als Startseite setzen
 ID=$(curl -sS -m 60 "$SITE/wp-json/wp/v2/pages?slug=startseite&status=publish,draft,private&context=edit&_fields=id" | python3 -I -c "import sys,json;d=json.load(sys.stdin);print(d[0]['id'] if d else '')")
