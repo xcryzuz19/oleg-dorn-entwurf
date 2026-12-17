@@ -27,7 +27,8 @@ remove_action('wp_head', 'feed_links_extra', 3);
 add_filter('comments_open', '__return_false');
 add_filter('pings_open', '__return_false');
 
-/* Inhalt der Startseite: HTML-Block der als Startseite gewählten Seite, unverändert ausgegeben */
+/* Inhalt der Startseite: HTML-Block der als Startseite gewählten Seite,
+   mit den auf der Website geänderten Texten und Fotos (siehe bearbeiten.php) */
 function od_startinhalt() {
 	static $h = false;
 	if ($h !== false) return $h;
@@ -36,6 +37,7 @@ function od_startinhalt() {
 	$c = get_post_field('post_content', get_queried_object_id());
 	if ($c && strpos(ltrim($c), '<!-- wp:html -->') === 0) {
 		$h = preg_replace(['/^\s*<!-- wp:html -->\s*/', '/\s*<!-- \/wp:html -->\s*$/'], '', $c);
+		$h = od_fotos_einsetzen(od_texte_einsetzen($h));
 	}
 	return $h;
 }
@@ -64,7 +66,9 @@ add_action('wp_head', function () {
 	echo '<meta name="twitter:card" content="summary_large_image">' . "\n";
 	$ld = @file_get_contents(__DIR__ . '/inc/ld.json');
 	if ($ld) echo '<script type="application/ld+json">' . $ld . '</script>' . "\n";
-	{{PRELOAD}}
+	$hero = od_foto_eigen('hero');   // ausgetauschtes Startbild statt des mitgelieferten vorladen
+	if ($hero) echo '<link rel="preload" as="image" href="' . esc_url($hero['src']) . '"' . ($hero['srcset'] ? ' imagesrcset="' . esc_attr($hero['srcset']) . '" imagesizes="100vw"' : '') . ' fetchpriority="high">' . "\n";
+	else {{PRELOAD}}
 }, 1);
 
 /* Gestaltung und Skripte */
@@ -76,7 +80,9 @@ add_action('wp_enqueue_scripts', function () {
 	wp_enqueue_script('gsap-scrolltrigger', $a . 'lib/ScrollTrigger.min.js', ['gsap'], '3.13.0', true);
 	wp_enqueue_script('lenis', $a . 'lib/lenis.min.js', [], '1.1.13', true);
 	wp_enqueue_script('oleg-dorn', $a . 'site.js', ['gsap', 'gsap-scrolltrigger', 'lenis'], OD_VERSION, true);
-	wp_add_inline_script('oleg-dorn', 'window.OD=' . wp_json_encode(['rest' => rest_url('oleg/v1/anfrage'), 'ts' => time()]) . ';', 'before');
+	$od = ['rest' => rest_url('oleg/v1/anfrage'), 'ts' => time()];
+	if (od_bearbeiten_aktiv()) $od['bearbeiten'] = true;   // Seite ruhig darstellen (keine Scroll-Effekte)
+	wp_add_inline_script('oleg-dorn', 'window.OD=' . wp_json_encode($od) . ';', 'before');
 	foreach (['wp-block-library', 'wp-block-library-theme', 'global-styles', 'classic-theme-styles'] as $h) wp_dequeue_style($h);
 }, 20);
 
@@ -180,13 +186,14 @@ function od_self_update(WP_REST_Request $req) {
 
 /* ---------- Sicherheit und Suchmaschinen ---------- */
 
-/* Kurze Adressen für Impressum und Datenschutz (z. B. für Visitenkarten oder Google) */
+/* Kurze Adressen für Impressum und Datenschutz (z. B. für Visitenkarten oder Google), dornoleg.de/bearbeiten zum Bearbeiten */
 add_action('template_redirect', function () {
 	if (is_author() || isset($_GET['author'])) { wp_safe_redirect(home_url('/'), 301); exit; }   // Benutzernamen nicht verraten
 	if (!is_404()) return;
 	$pfad = trim((string) wp_parse_url(isset($_SERVER['REQUEST_URI']) ? $_SERVER['REQUEST_URI'] : '', PHP_URL_PATH), '/');
 	$ziele = ['impressum' => 'impressum', 'datenschutz' => 'datenschutz', 'datenschutzerklaerung' => 'datenschutz', 'kontakt' => 'kontakt'];
 	if (isset($ziele[$pfad])) { wp_safe_redirect(home_url('/#' . $ziele[$pfad]), 301); exit; }
+	if (in_array($pfad, ['bearbeiten', 'website-bearbeiten'], true)) { nocache_headers(); wp_safe_redirect(od_bearbeiten_url()); exit; }
 }, 1);
 
 /* Benutzerliste der Schnittstelle nur für Angemeldete */
@@ -207,3 +214,6 @@ add_action('send_headers', function () {
 	header('X-Frame-Options: SAMEORIGIN');
 	header('Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()');
 });
+
+/* Website selbst bearbeiten (Texte und Fotos direkt auf der Seite) */
+require __DIR__ . '/bearbeiten.php';
