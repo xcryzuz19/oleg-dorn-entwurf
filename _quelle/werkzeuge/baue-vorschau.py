@@ -60,5 +60,10 @@ open(os.path.join(ZIEL, 'README.md'), 'w', encoding='utf-8').write(
     '## Veröffentlichen\n\n'
     '`_quelle/werkzeuge/veroeffentlichen.sh "Nachricht"` baut Vorschau und Theme, pusht beides, '
     'spielt das Theme auf dornoleg.de ein (Selbst-Update mit Prüfsumme) und aktualisiert die Seite „Startseite“. '
-    'Änderungen, die direkt in WordPress an der Seite „Startseite“ gemacht werden, überschreibt das Skript.\n')
+    'Änderungen, die direkt in WordPress an der Seite „Startseite“ gemacht werden, überschreibt das Skript.\n\n'
+    '## Noch nachzutragen\n\n'
+    '- Anschrift: in `_quelle/index.html` an den Stellen `<!-- ANSCHRIFT -->` (Impressum und Datenschutz) '
+    'und als `address` in den strukturierten Daten (`application/ld+json` im Kopf)\n'
+    '- Umsatzsteuer-ID: Stelle `<!-- UST-ID -->` im Impressum (Zeile löschen, falls es keine gibt)\n'
+    '- Danach Suchmaschinen freigeben: WordPress → Einstellungen → Lesen\n')
 print(len(dateien), 'Dateien kopiert')

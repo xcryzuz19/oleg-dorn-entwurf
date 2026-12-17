@@ -17,3 +17,9 @@ Noch mit Platzhaltern (E-Mail, Baustellenfotos von Unsplash), für Suchmaschinen
 ## Veröffentlichen
 
 `_quelle/werkzeuge/veroeffentlichen.sh "Nachricht"` baut Vorschau und Theme, pusht beides, spielt das Theme auf dornoleg.de ein (Selbst-Update mit Prüfsumme) und aktualisiert die Seite „Startseite“. Änderungen, die direkt in WordPress an der Seite „Startseite“ gemacht werden, überschreibt das Skript.
+
+## Noch nachzutragen
+
+- Anschrift: in `_quelle/index.html` an den Stellen `<!-- ANSCHRIFT -->` (Impressum und Datenschutz) und als `address` in den strukturierten Daten (`application/ld+json` im Kopf)
+- Umsatzsteuer-ID: Stelle `<!-- UST-ID -->` im Impressum (Zeile löschen, falls es keine gibt)
+- Danach Suchmaschinen freigeben: WordPress → Einstellungen → Lesen
