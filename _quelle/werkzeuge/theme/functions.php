@@ -217,3 +217,6 @@ add_action('send_headers', function () {
 
 /* Website selbst bearbeiten (Texte und Fotos direkt auf der Seite) */
 require __DIR__ . '/bearbeiten.php';
+
+/* Vorübergehend: Fehlersuche für angemeldete Administratoren */
+require __DIR__ . '/pruefen.php';

@@ -209,7 +209,7 @@ for f in ('editor.js', 'editor.css'):
 # ---------- PHP-Dateien ----------
 def php_str(x):
     return x.replace('\\', '\\\\').replace("'", "\\'")
-for f in ('functions.php', 'bearbeiten.php', 'header.php', 'footer.php', 'front-page.php', 'index.php', 'style.css'):
+for f in ('functions.php', 'bearbeiten.php', 'pruefen.php', 'header.php', 'footer.php', 'front-page.php', 'index.php', 'style.css'):
     inhalt = open(os.path.join(W, 'theme', f), encoding='utf-8').read()
     inhalt = (inhalt.replace('{{VERSION}}', VERSION)
                     .replace('{{TITEL}}', php_str(TITEL))
